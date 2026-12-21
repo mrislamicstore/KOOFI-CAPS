@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MR Islamic Store — Business Manager</title>
+<style>
+:root{
+  --bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1e;--line:#2a2a2e;
+  --gold:#c9a74a;--gold2:#e6c873;--text:#ece9e1;--muted:#9a968c;
+  --green:#5fbf7f;--red:#e06c6c;--blue:#6ea8e0;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+a{color:var(--gold2)}
+.app{display:flex;min-height:100vh}
+aside{width:230px;background:#09090a;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.brand{padding:6px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.brand b{display:block;color:var(--gold);font-size:17px;letter-spacing:1.5px}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:2px}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;color:var(--text);text-decoration:none;margin-bottom:2px}
+nav a span.ur{color:var(--muted);font-size:12px}
+nav a:hover{background:var(--panel2)}
+nav a.active{background:linear-gradient(90deg,rgba(201,167,74,.22),rgba(201,167,74,.05));color:var(--gold2);border-left:3px solid var(--gold)}
+main{flex:1;padding:24px 28px;min-width:0}
+h1{font-size:22px;margin:0 0 4px;color:var(--gold2);font-weight:600}
+.sub{color:var(--muted);margin-bottom:20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.card .v{font-size:22px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
+.card.gold{border-color:rgba(201,167,74,.5)}
+.card.gold .v{color:var(--gold2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.panel h3{margin:0 0 12px;font-size:15px;color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.6px;background:var(--panel2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:rgba(255,255,255,.02)}
+.tbl{overflow:auto}
+button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit}
+button:hover{border-color:var(--gold)}
+button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:none;font-weight:600}
+button.danger{color:var(--red)}
+button.sm{padding:4px 9px;font-size:12px}
+input,select,textarea{background:#0f0f11;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.field{margin-bottom:10px}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;border:1px solid var(--line)}
+.tag.ok{color:var(--green);border-color:rgba(95,191,127,.4)}
+.tag.low{color:var(--red);border-color:rgba(224,108,108,.4)}
+.tag.due{color:#e0b26c;border-color:rgba(224,178,108,.4)}
+.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--muted)}
+.thumb{width:38px;height:38px;border-radius:6px;object-fit:cover;border:1px solid var(--line);background:#222}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--panel);border:1px solid rgba(201,167,74,.4);border-radius:14px;width:100%;max-width:820px;padding:20px}
+.modal h2{margin:0 0 14px;color:var(--gold2);font-size:18px}
+.modal .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.lines td{padding:5px}
+.lines input,.lines select{padding:6px 8px}
+.totals{margin-left:auto;width:300px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{border-top:1px solid var(--gold);margin-top:6px;padding-top:8px;font-size:17px;color:var(--gold2);font-weight:600}
+.search{max-width:260px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#111;padding:10px 16px;border-radius:8px;font-weight:600;display:none;z-index:99}
+.bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.menu-btn{display:none}
+@media (max-width:860px){
+  aside{position:fixed;left:-240px;z-index:40;transition:left .2s}
+  aside.open{left:0}
+  .menu-btn{display:inline-block;margin-bottom:12px}
+  main{padding:16px}
+  .grid3,.grid4{grid-template-columns:1fr 1fr}
+}
+/* Print invoice */
+#print{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  .app,.modal-bg,.toast{display:none!important}
+  #print{display:block;padding:20px;font-size:13px}
+  #print table th{background:#f3f3f3;color:#000}
+  #print th,#print td{border-bottom:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side">
+    <div class="brand"><b id="brandName">MR ISLAMIC STORE</b><small>BUSINESS MANAGER</small></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <button class="menu-btn" onclick="document.getElementById('side').classList.toggle('open')">☰ Menu</button>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<div id="print"></div>
+
+<script>
+/* ============ STORAGE ============ */
+const KEY='mrstore_bm_v1';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ld=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ld(new Date());
+const METHODS=['Cash','JazzCash','EasyPaisa','Bank','COD (pending)'];
+const EXP_CATS=['Rent','Salary','Delivery / Courier','Advertising (FB/IG)','Packing Material','Utility Bills','Mobile / Internet','Transport','Other'];
+
+function seed(){
+  const P=(name,variant,img)=>({id:uid(),name,variant,sku:'',cost:0,price:0,stock:0,reorder:5,img});
+  const products=[];
+  ['Black','Blue','GRAY','beige brown','white'].forEach(c=>products.push(P('Bin Khattab Kufi',cap(c),'../BIN KHATTAB '+c+'.jpg')));
+  [['Beige Brown','Premium Beige Brown'],['Black','Premium Black'],['Blue','Premium Blue'],['Gray','Premium GRAY'],['White','Premium WHITE']].forEach(([c,f])=>products.push(P('Premium Kufi',c,'../'+f+'.jpg')));
+  [['Beige Brown','Beig Brown'],['Black','Black'],['Brown','Brown'],['Gray','GRAY'],['White','White'],['Blue','blue']].forEach(([c,f])=>products.push(P('Abu Bakr Kufi',c,'../abu bakr koofi '+f+'.jpg')));
+  products.forEach((p,i)=>p.sku='KC-'+String(i+1).padStart(3,'0'));
+  return {settings:{name:'MR ISLAMIC STORE',phone:'',address:'Gujrat, Punjab, Pakistan',opening:{Cash:0,JazzCash:0,EasyPaisa:0,Bank:0},footer:'Thank you for shopping with us! JazakAllah Khair.'},
+    products,customers:[{id:'walkin',name:'Walk-in Customer',phone:'',city:''}],suppliers:[],sales:[],purchases:[],expenses:[],payments:[],adjust:[],counters:{sale:0,purchase:0}};
+}
+function cap(s){return s.split(' ').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ')}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=seed();
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+save();
+
+/* ============ HELPERS ============ */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const rs=n=>'Rs '+Math.round(num(n)).toLocaleString('en-PK');
+const $=id=>document.getElementById(id);
+const byId=(arr,id)=>arr.find(x=>x.id===id);
+const pName=p=>p?(p.name+(p.variant?' — '+p.variant:'')):'(deleted)';
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+function openModal(html){$('modal').innerHTML=html;$('modalBg').classList.add('open')}
+function closeModal(){$('modalBg').classList.remove('open')}
+$('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal()});
+
+const saleSub=s=>s.items.reduce((a,i)=>a+i.qty*i.price,0);
+const saleTotal=s=>saleSub(s)-num(s.discount)+num(s.delivery);
+const saleCost=s=>s.items.reduce((a,i)=>a+i.qty*i.cost,0);
+const purTotal=p=>p.items.reduce((a,i)=>a+i.qty*i.cost,0)+num(p.extra);
+function custBalance(id){
+  let b=0;S.sales.filter(s=>s.customerId===id).forEach(s=>b+=saleTotal(s)-num(s.paid));
+  S.payments.filter(p=>p.party==='customer'&&p.partyId===id).forEach(p=>b-=num(p.amount));
+  return b;
+}
+function suppBalance(id){
+  let b=0;S.purchases.filter(p=>p.supplierId===id).forEach(p=>b+=purTotal(p)-num(p.paid));
+  S.payments.filter(p=>p.party==='supplier'&&p.partyId===id).forEach(p=>b-=num(p.amount));
+  return b;
+}
+function accountBalances(){
+  const b={};METHODS.filter(m=>!m.startsWith('COD')).forEach(m=>b[m]=num(S.settings.opening[m]));
+  const add=(m,v)=>{if(m in b)b[m]+=v};
+  S.sales.forEach(s=>add(s.method,num(s.paid)));
+  S.purchases.forEach(p=>add(p.method,-num(p.paid)));
+  S.expenses.forEach(e=>add(e.method,-num(e.amount)));
+  S.payments.forEach(p=>add(p.method,p.party==='customer'?num(p.amount):-num(p.amount)));
+  return b;
+}
+function inRange(d,f,t){return(!f||d>=f)&&(!t||d<=t)}
+function monthStart(){return today().slice(0,8)+'01'}
+function pnl(f,t){
+  const sales=S.sales.filter(s=>inRange(s.date,f,t));
+  const revenue=sales.reduce((a,s)=>a+saleSub(s)-num(s.discount),0);
+  const delivery=sales.reduce((a,s)=>a+num(s.delivery),0);
+  const cogs=sales.reduce((a,s)=>a+saleCost(s),0);
+  const exps=S.expenses.filter(e=>inRange(e.date,f,t));
+  const expTotal=exps.reduce((a,e)=>a+num(e.amount),0);
+  const byCat={};exps.forEach(e=>byCat[e.category]=(byCat[e.category]||0)+num(e.amount));
+  return {count:sales.length,revenue,delivery,cogs,gross:revenue+delivery-cogs,expTotal,byCat,net:revenue+delivery-cogs-expTotal};
+}
+const methodOpts=(sel)=>METHODS.map(m=>`<option ${m===sel?'selected':''}>${m}</option>`).join('');
+const productOpts=(sel)=>`<option value="">— select product —</option>`+S.products.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(pName(p))} (stock ${p.stock})</option>`).join('');
+
+/* ============ ROUTER ============ */
+const ROUTES=[
+  ['dashboard','Dashboard','ڈیش بورڈ'],
+  ['sales','Sales','سیل'],
+  ['purchases','Purchases','پرچیز'],
+  ['inventory','Inventory','انوینٹری'],
+  ['customers','Customers','کسٹمرز'],
+  ['suppliers','Suppliers','سپلائرز'],
+  ['expenses','Expenses','اخراجات'],
+  ['finance','Finance & Reports','فنانس'],
+  ['settings','Settings & Backup','سیٹنگز'],
+];
+function route(){
+  const r=(location.hash.slice(1)||'dashboard');
+  $('nav').innerHTML=ROUTES.map(([k,en,ur])=>`<a href="#${k}" class="${k===r?'active':''}"><span>${en}</span><span class="ur">${ur}</span></a>`).join('');
+  $('brandName').textContent=S.settings.name||'MR ISLAMIC STORE';
+  $('side').classList.remove('open');
+  (VIEWS[r]||VIEWS.dashboard)();
+}
+window.addEventListener('hashchange',route);
+
+/* ============ VIEWS ============ */
+const VIEWS={};
+
+VIEWS.dashboard=()=>{
+  const t=today(),m=monthStart();
+  const d=pnl(t,t),mo=pnl(m,t);
+  const stockVal=S.products.reduce((a,p)=>a+p.stock*p.cost,0);
+  const units=S.products.reduce((a,p)=>a+p.stock,0);
+  const recv=S.customers.reduce((a,c)=>a+Math.max(0,custBalance(c.id)),0);
+  const pay=S.suppliers.reduce((a,c)=>a+Math.max(0,suppBalance(c.id)),0);
+  const acc=accountBalances();const cash=Object.values(acc).reduce((a,b)=>a+b,0);
+  const low=S.products.filter(p=>p.stock<=p.reorder);
+  // top sellers this month
+  const qty={};S.sales.filter(s=>s.date>=m).forEach(s=>s.items.forEach(i=>qty[i.pid]=(qty[i.pid]||0)+i.qty));
+  const top=Object.entries(qty).sort((a,b)=>b[1]-a[1]).slice(0,6);const maxQ=top.length?top[0][1]:1;
+  $('view').innerHTML=`
+  <h1>Dashboard</h1><div class="sub">${new Date().toDateString()} — overview of your business</div>
+  <div class="cards">
+    <div class="card gold"><div class="k">Today's Sales</div><div class="v">${rs(d.revenue+d.delivery)}</div><div class="muted">${d.count} orders</div></div>
+    <div class="card gold"><div class="k">This Month Sales</div><div class="v">${rs(mo.revenue+mo.delivery)}</div><div class="muted">${mo.count} orders</div></div>
+    <div class="card"><div class="k">Month Net Profit</div><div class="v ${mo.net>=0?'pos':'neg'}">${rs(mo.net)}</div><div class="muted">after expenses</div></div>
+    <div class="card"><div class="k">Cash + Accounts</div><div class="v">${rs(cash)}</div><div class="muted">all payment methods</div></div>
+    <div class="card"><div class="k">Stock Value (cost)</div><div class="v">${rs(stockVal)}</div><div class="muted">${units} units in stock</div></div>
+    <div class="card"><div class="k">Receivable (Lena)</div><div class="v pos">${rs(recv)}</div><div class="muted">from customers</div></div>
+    <div class="card"><div class="k">Payable (Dena)</div><div class="v neg">${rs(pay)}</div><div class="muted">to suppliers</div></div>
+    <div class="card"><div class="k">Low Stock Items</div><div class="v ${low.length?'neg':'pos'}">${low.length}</div><div class="muted">at/below reorder level</div></div>
+  </div>
+  <div class="row" style="margin-bottom:18px">
+    <button class="primary" onclick="saleForm()">+ New Sale</button>
+    <button onclick="purchaseForm()">+ New Purchase</button>
+    <button onclick="expenseForm()">+ Add Expense</button>
+    <button onclick="productForm()">+ Add Product</button>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Top Selling (this month)</h3>${top.length?top.map(([pid,q])=>`<div style="margin-bottom:10px"><div class="row between"><span>${esc(pName(byId(S.products,pid)))}</span><b>${q}</b></div><div class="bar"><i style="width:${q/maxQ*100}%"></i></div></div>`).join(''):'<div class="muted">No sales yet this month.</div>'}</div>
+    <div class="panel"><h3>Low Stock Alert</h3>${low.length?`<table><tr><th>Product</th><th class="n">Stock</th></tr>${low.slice(0,10).map(p=>`<tr><td>${esc(pName(p))}</td><td class="n neg">${p.stock}</td></tr>`).join('')}</table>`:'<div class="muted">All items are well stocked.</div>'}</div>
+  </div>
+  <div class="panel"><h3>Recent Sales</h3>${salesTable(S.sales.slice(-8).reverse())}</div>`;
+};
+
+function salesTable(list){
+  if(!list.length)return '<div class="muted">No sales recorded.</div>';
+  return `<div class="tbl"><table><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Items</th><th class="n">Total</th><th class="n">Paid</th><th>Status</th><th>Method</th><th></th></tr>
+  ${list.map(s=>{const tot=saleTotal(s),due=tot-num(s.paid);const c=byId(S.customers,s.customerId);
+    return `<tr><td>${esc(s.no)}</td><td>${s.date}</td><td>${esc(c?c.name:'-')}</td><td>${s.items.reduce((a,i)=>a+i.qty,0)}</td><td class="n">${rs(tot)}</td><td class="n">${rs(s.paid)}</td>
+    <td>${due>0.5?`<span class="tag due">Due ${rs(due)}</span>`:'<span class="tag ok">Paid</span>'}</td><td>${esc(s.method)}</td>
+    <td style="white-space:nowrap"><button class="sm" onclick="printSale('${s.id}')">Print</button> <button class="sm" onclick="saleForm('${s.id}')">Edit</button> <button class="sm danger" onclick="delSale('${s.id}')">✕</button></td></tr>`}).join('')}</table></div>`;
+}
+
+VIEWS.sales=()=>{
+  const q=(VIEWS.sales.q||'').toLowerCase(),f=VIEWS.sales.f||'',t=VIEWS.sales.t||'';
+  const list=S.sales.filter(s=>inRange(s.date,f,t)&&(!q||(s.no+' '+(byId(S.customers,s.customerId)||{}).name).toLowerCase().includes(q))).slice().reverse();
+  const tot=list.reduce((a,s)=>a+saleTotal(s),0);
+  $('view').innerHTML=`<h1>Sales <span class="muted" style="font-size:15px">سیل</span></h1><div class="sub">Create invoices — stock reduces automatically</div>
+  <div class="row between" style="margin-bottom:14px"><div class="row">
+    <input class="search" placeholder="Search invoice / customer" value="${esc(VIEWS.sales.q||'')}" oninput="VIEWS.sales.q=this.value;VIEWS.sales()">
+    <input type="date" style="width:150px" value="${f}" onchange="VIEWS.sales.f=this.value;VIEWS.sales()"> to
+    <input type="date" style="width:150px" value="${t}" onchange="VIEWS.sales.t=this.value;VIEWS.sales()">
+  </div><button class="primary" onclick="saleForm()">+ New Sale</button></div>
+  <div class="panel"><div class="row between" style="margin-bottom:8px"><span class="muted">${list.length} invoices</span><b>Total: ${rs(tot)}</b></div>${salesTable(list)}</div>`;
+  setTimeout(()=>{const i=document.querySelector('.search');if(i&&VIEWS.sales.q){i.focus();i.setSelectionRange(99,99)}});
+};
+
+/* ---- line-item editor shared by sale & purchase ---- */
+let draft=null;
+function linesHtml(kind){
+  return `<table class="lines"><tr><th style="width:46%">Product</th><th class="n">Qty</th><th class="n">${kind==='sale'?'Price':'Cost'}</th><th class="n">Amount</th><th></th></tr>
+  ${draft.items.map((it,ix)=>`<tr>
+    <td><select onchange="lineSet(${ix},'pid',this.value,'${kind}')">${productOpts(it.pid)}</select></td>
+    <td><input type="number" min="1" value="${it.qty}" oninput="lineSet(${ix},'qty',this.value,'${kind}')" style="text-align:right"></td>
+    <td><input type="number" min="0" value="${kind==='sale'?it.price:it.cost}" oninput="lineSet(${ix},'${kind==='sale'?'price':'cost'}',this.value,'${kind}')" style="text-align:right"></td>
+    <td class="n" id="amt${ix}">${rs(it.qty*(kind==='sale'?it.price:it.cost))}</td>
+    <td><button class="sm danger" onclick="draft.items.splice(${ix},1);redrawLines('${kind}')">✕</button></td></tr>`).join('')}
+  </table><button class="sm" style="margin-top:8px" onclick="draft.items.push({pid:'',qty:1,price:0,cost:0});redrawLines('${kind}')">+ Add item</button>`;
+}
+function redrawLines(kind){$('linesBox').innerHTML=linesHtml(kind);recalc(kind)}
+function lineSet(ix,k,v,kind){
+  const it=draft.items[ix];
+  if(k==='pid'){it.pid=v;const p=byId(S.products,v);if(p){it.price=p.price;it.cost=p.cost}redrawLines(kind);return}
+  it[k]=num(v);$('amt'+ix).textContent=rs(it.qty*(kind==='sale'?it.price:it.cost));recalc(kind);
+}
+function recalc(kind){
+  if(kind==='sale'){
+    const sub=draft.items.reduce((a,i)=>a+i.qty*i.price,0);
+    const disc=num($('fDisc').value),del=num($('fDel').value);
+    $('tSub').textContent=rs(sub);$('tTot').textContent=rs(sub-disc+del);
+  }else{
+    const sub=draft.items.reduce((a,i)=>a+i.qty*i.cost,0);
+    $('tSub').textContent=rs(sub);$('tTot').textContent=rs(sub+num($('fExtra').value));
+  }
+}
+
+function saleForm(id){
+  const ex=id&&byId(S.sales,id);
+  draft=ex?JSON.parse(JSON.stringify(ex)):{date:today(),customerId:'walkin',items:[{pid:'',qty:1,price:0,cost:0}],discount:0,delivery:0,paid:'',method:'Cash',note:''};
+  openModal(`<h2>${ex?'Edit Sale '+esc(ex.no):'New Sale Invoice'}</h2>
+  <div class="grid3">
+    <div class="field"><label>Date</label><input type="date" id="fDate" value="${draft.date}"></div>
+    <div class="field"><label>Customer <a href="javascript:void 0" onclick="quickCustomer()">+ new</a></label><select id="fCust">${S.customers.map(c=>`<option value="${c.id}" ${c.id===draft.customerId?'selected':''}>${esc(c.name)}${c.phone?' ('+esc(c.phone)+')':''}</option>`).join('')}</select></div>
+    <div class="field"><label>Payment Method</label><select id="fMethod">${methodOpts(draft.method)}</select></div>
+  </div>
+  <div id="linesBox">${linesHtml('sale')}</div>
+  <div class="row" style="margin-top:14px;align-items:flex-start">
+    <div style="flex:1;min-width:220px">
+      <div class="grid2"><div class="field"><label>Discount (Rs)</label><input type="number" id="fDisc" value="${draft.discount}" oninput="recalc('sale')"></div>
+      <div class="field"><label>Delivery Charges (Rs)</label><input type="number" id="fDel" value="${draft.delivery}" oninput="recalc('sale')"></div></div>
+      <div class="field"><label>Amount Received (leave empty = full payment)</label><input type="number" id="fPaid" value="${draft.paid}"></div>
+      <div class="field"><label>Note / Address / Tracking #</label><input id="fNote" value="${esc(draft.note)}"></div>
+    </div>
+    <div class="totals"><div><span>Subtotal</span><span id="tSub"></span></div><div class="grand"><span>Total</span><span id="tTot"></span></div></div>
+  </div>
+  <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveSale('${id||''}',true)">Save & Print</button><button class="primary" onclick="saveSale('${id||''}')">Save</button></div>`);
+  recalc('sale');
+}
+function quickCustomer(){
+  const name=prompt('Customer name');if(!name)return;const phone=prompt('Phone (optional)')||'';
+  const c={id:uid(),name,phone,city:''};S.customers.push(c);save();
+  const sel=$('fCust');sel.insertAdjacentHTML('beforeend',`<option value="${c.id}">${esc(name)}</option>`);sel.value=c.id;
+}
+function saveSale(id,print){
+  const items=draft.items.filter(i=>i.pid&&i.qty>0);
+  if(!items.length)return alert('Add at least one product.');
+  const old=id&&byId(S.sales,id);
+  // stock check (account for old quantities when editing)
+  const need={};items.forEach(i=>need[i.pid]=(need[i.pid]||0)+i.qty);
+  if(old)old.items.forEach(i=>need[i.pid]=(need[i.pid]||0)-i.qty);
+  for(const pid in need){const p=byId(S.products,pid);if(p&&need[pid]>p.stock&&!confirm(`${pName(p)}: only ${p.stock} in stock. Continue anyway (stock will go negative)?`))return}
+  if(old)old.items.forEach(i=>{const p=byId(S.products,i.pid);if(p)p.stock+=i.qty});
+  items.forEach(i=>{const p=byId(S.products,i.pid);if(p){p.stock-=i.qty;if(!old||!old.items.some(o=>o.pid===i.pid))i.cost=p.cost}});
+  const s={...draft,items,date:$('fDate').value||today(),customerId:$('fCust').value,method:$('fMethod').value,discount:num($('fDisc').value),delivery:num($('fDel').value),note:$('fNote').value};
+  const pv=$('fPaid').value.trim();s.paid=pv===''?saleTotal(s):num(pv);
+  if(s.method.startsWith('COD')&&pv==='')s.paid=0;
+  if(old){Object.assign(old,s)}else{S.counters.sale++;s.id=uid();s.no='INV-'+String(S.counters.sale).padStart(4,'0');S.sales.push(s)}
+  save();closeModal();toast('Sale saved');route();
+  if(print)printSale(old?old.id:s.id);
+}
+function delSale(id){
+  const s=byId(S.sales,id);if(!confirm(`Delete ${s.no}? Stock will be returned.`))return;
+  s.items.forEach(i=>{const p=byId(S.products,i.pid);if(p)p.stock+=i.qty});
+  S.sales=S.sales.filter(x=>x.id!==id);save();toast('Sale deleted');route();
+}
+function printSale(id){
+  const s=byId(S.sales,id),c=byId(S.customers,s.customerId),st=S.settings,tot=saleTotal(s);
+  $('print').innerHTML=`<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px">
+    <div style="font-size:22px;font-weight:700;letter-spacing:2px">${esc(st.name)}</div><div>${esc(st.address)}${st.phone?' | '+esc(st.phone):''}</div></div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:12px"><div><b>Bill To:</b> ${esc(c?c.name:'')}<br>${esc(c?.phone||'')} ${esc(c?.city||'')}</div>
+  <div style="text-align:right"><b>Invoice:</b> ${esc(s.no)}<br><b>Date:</b> ${s.date}<br><b>Payment:</b> ${esc(s.method)}</div></div>
+  <table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:6px">#</th><th style="text-align:left;padding:6px">Item</th><th style="text-align:right;padding:6px">Qty</th><th style="text-align:right;padding:6px">Price</th><th style="text-align:right;padding:6px">Amount</th></tr>
+  ${s.items.map((i,ix)=>`<tr><td style="padding:6px">${ix+1}</td><td style="padding:6px">${esc(pName(byId(S.products,i.pid)))}</td><td style="text-align:right;padding:6px">${i.qty}</td><td style="text-align:right;padding:6px">${rs(i.price)}</td><td style="text-align:right;padding:6px">${rs(i.qty*i.price)}</td></tr>`).join('')}</table>
+  <div style="width:260px;margin-left:auto;margin-top:10px;line-height:1.8">
+   <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>${rs(saleSub(s))}</span></div>
+   ${num(s.discount)?`<div style="display:flex;justify-content:space-between"><span>Discount</span><span>- ${rs(s.discount)}</span></div>`:''}
+   ${num(s.delivery)?`<div style="display:flex;justify-content:space-between"><span>Delivery</span><span>${rs(s.delivery)}</span></div>`:''}
+   <div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #000"><span>Total</span><span>${rs(tot)}</span></div>
+   <div style="display:flex;justify-content:space-between"><span>Paid</span><span>${rs(s.paid)}</span></div>
+   <div style="display:flex;justify-content:space-between"><span>Balance Due</span><span>${rs(tot-num(s.paid))}</span></div></div>
+  ${s.note?`<p><b>Note:</b> ${esc(s.note)}</p>`:''}<p style="text-align:center;margin-top:30px">${esc(st.footer)}</p>`;
+  setTimeout(()=>window.print(),100);
+}
+
+/* ---- Purchases ---- */
+VIEWS.purchases=()=>{
+  const list=S.purchases.slice().reverse();
+  $('view').innerHTML=`<h1>Purchases <span class="muted" style="font-size:15px">پرچیز</span></h1><div class="sub">Record stock bought from suppliers — stock & average cost update automatically</div>
+  <div class="row between" style="margin-bottom:14px"><span class="muted">${list.length} purchases · Total ${rs(list.reduce((a,p)=>a+purTotal(p),0))}</span><button class="primary" onclick="purchaseForm()">+ New Purchase</button></div>
+  <div class="panel">${list.length?`<div class="tbl"><table><tr><th>Bill #</th><th>Date</th><th>Supplier</th><th>Units</th><th class="n">Total</th><th class="n">Paid</th><th>Status</th><th>Method</th><th></th></tr>
+  ${list.map(p=>{const tot=purTotal(p),due=tot-num(p.paid),s=byId(S.suppliers,p.supplierId);return `<tr><td>${esc(p.no)}</td><td>${p.date}</td><td>${esc(s?s.name:'-')}</td><td>${p.items.reduce((a,i)=>a+i.qty,0)}</td><td class="n">${rs(tot)}</td><td class="n">${rs(p.paid)}</td><td>${due>0.5?`<span class="tag due">Due ${rs(due)}</span>`:'<span class="tag ok">Paid</span>'}</td><td>${esc(p.method)}</td><td><button class="sm danger" onclick="delPurchase('${p.id}')">✕</button></td></tr>`}).join('')}</table></div>`:'<div class="muted">No purchases recorded.</div>'}</div>`;
+};
+function purchaseForm(){
+  if(!S.suppliers.length){if(confirm('Add a supplier first?'))supplierForm();return}
+  draft={items:[{pid:'',qty:1,price:0,cost:0}]};
+  openModal(`<h2>New Purchase</h2>
+  <div class="grid4">
+    <div class="field"><label>Date</label><input type="date" id="fDate" value="${today()}"></div>
+    <div class="field"><label>Supplier</label><select id="fSupp">${S.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+    <div class="field"><label>Supplier Bill #</label><input id="fRef"></div>
+    <div class="field"><label>Payment Method</label><select id="fMethod">${methodOpts('Cash').replace('<option>COD (pending)</option>','')}</select></div>
+  </div>
+  <div id="linesBox">${linesHtml('purchase')}</div>
+  <div class="row" style="margin-top:14px;align-items:flex-start">
+    <div style="flex:1;min-width:220px"><div class="grid2">
+      <div class="field"><label>Freight / Other Charges</label><input type="number" id="fExtra" value="0" oninput="recalc('purchase')"></div>
+      <div class="field"><label>Amount Paid (empty = full)</label><input type="number" id="fPaid"></div></div></div>
+    <div class="totals"><div><span>Subtotal</span><span id="tSub"></span></div><div class="grand"><span>Total</span><span id="tTot"></span></div></div>
+  </div>
+  <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="savePurchase()">Save Purchase</button></div>`);
+  recalc('purchase');
+}
+function savePurchase(){
+  const items=draft.items.filter(i=>i.pid&&i.qty>0);if(!items.length)return alert('Add at least one product.');
+  const extra=num($('fExtra').value),sub=items.reduce((a,i)=>a+i.qty*i.cost,0);
+  items.forEach(i=>{const p=byId(S.products,i.pid);if(!p)return;
+    const landed=i.cost+(sub?extra*(i.cost/sub):0); // spread freight
+    const oldQty=Math.max(0,p.stock);p.cost=Math.round(((oldQty*p.cost)+(i.qty*landed))/(oldQty+i.qty));p.stock+=i.qty});
+  S.counters.purchase++;
+  const p={id:uid(),no:'PUR-'+String(S.counters.purchase).padStart(4,'0'),ref:$('fRef').value,date:$('fDate').value||today(),supplierId:$('fSupp').value,items,extra,method:$('fMethod').value};
+  const pv=$('fPaid').value.trim();p.paid=pv===''?purTotal(p):num(pv);
+  S.purchases.push(p);save();closeModal();toast('Purchase saved — stock updated');route();
+}
+function delPurchase(id){
+  const p=byId(S.purchases,id);if(!confirm(`Delete ${p.no}? Stock will be reduced back.`))return;
+  p.items.forEach(i=>{const pr=byId(S.products,i.pid);if(pr)pr.stock-=i.qty});
+  S.purchases=S.purchases.filter(x=>x.id!==id);save();toast('Purchase deleted');route();
+}
+
+/* ---- Inventory ---- */
+VIEWS.inventory=()=>{
+  const q=(VIEWS.inventory.q||'').toLowerCase();
+  const list=S.products.filter(p=>!q||(pName(p)+' '+p.sku).toLowerCase().includes(q));
+  $('view').innerHTML=`<h1>Inventory <span class="muted" style="font-size:15px">انوینٹری</span></h1><div class="sub">Products, stock levels and pricing</div>
+  <div class="row between" style="margin-bottom:14px"><input class="search" placeholder="Search product / SKU" value="${esc(VIEWS.inventory.q||'')}" oninput="VIEWS.inventory.q=this.value;VIEWS.inventory();setTimeout(()=>{const i=document.querySelector('.search');i.focus();i.setSelectionRange(99,99)})">
+  <div class="row"><button onclick="adjustForm()">Stock Adjustment</button><button class="primary" onclick="productForm()">+ Add Product</button></div></div>
+  <div class="panel tbl"><table><tr><th></th><th>SKU</th><th>Product</th><th class="n">Cost</th><th class="n">Sale Price</th><th class="n">Margin</th><th class="n">Stock</th><th class="n">Stock Value</th><th>Status</th><th></th></tr>
+  ${list.map(p=>{const mg=p.price?((p.price-p.cost)/p.price*100):0;return `<tr><td>${p.img?`<img class="thumb" src="${esc(p.img)}" onerror="this.style.visibility='hidden'">`:''}</td><td class="muted">${esc(p.sku)}</td><td>${esc(p.name)}<div class="muted">${esc(p.variant)}</div></td>
+  <td class="n">${rs(p.cost)}</td><td class="n">${rs(p.price)}</td><td class="n ${mg>=0?'pos':'neg'}">${p.price?mg.toFixed(0)+'%':'-'}</td><td class="n"><b>${p.stock}</b></td><td class="n">${rs(p.stock*p.cost)}</td>
+  <td>${p.stock<=p.reorder?'<span class="tag low">Low</span>':'<span class="tag ok">OK</span>'}</td>
+  <td style="white-space:nowrap"><button class="sm" onclick="productForm('${p.id}')">Edit</button> <button class="sm danger" onclick="delProduct('${p.id}')">✕</button></td></tr>`}).join('')}
+  <tr><td colspan="6"><b>Total</b></td><td class="n"><b>${list.reduce((a,p)=>a+p.stock,0)}</b></td><td class="n"><b>${rs(list.reduce((a,p)=>a+p.stock*p.cost,0))}</b></td><td colspan="2"></td></tr></table></div>
+  ${S.adjust.length?`<div class="panel"><h3>Recent Stock Adjustments</h3><table><tr><th>Date</th><th>Product</th><th class="n">Change</th><th>Reason</th></tr>${S.adjust.slice(-10).reverse().map(a=>`<tr><td>${a.date}</td><td>${esc(pName(byId(S.products,a.pid)))}</td><td class="n ${a.qty>=0?'pos':'neg'}">${a.qty>0?'+':''}${a.qty}</td><td>${esc(a.reason)}</td></tr>`).join('')}</table></div>`:''}`;
+};
+function productForm(id){
+  const p=id?byId(S.products,id):{name:'',variant:'',sku:'KC-'+String(S.products.length+1).padStart(3,'0'),cost:0,price:0,stock:0,reorder:5,img:''};
+  openModal(`<h2>${id?'Edit':'Add'} Product</h2>
+  <div class="grid2"><div class="field"><label>Product Name</label><input id="pN" value="${esc(p.name)}" placeholder="e.g. Premium Kufi / Oud Attar"></div>
+  <div class="field"><label>Variant (color / size / ml)</label><input id="pV" value="${esc(p.variant)}"></div></div>
+  <div class="grid4"><div class="field"><label>SKU / Code</label><input id="pS" value="${esc(p.sku)}"></div>
+  <div class="field"><label>Cost Price</label><input type="number" id="pC" value="${p.cost}"></div>
+  <div class="field"><label>Sale Price</label><input type="number" id="pP" value="${p.price}"></div>
+  <div class="field"><label>Reorder Level</label><input type="number" id="pR" value="${p.reorder}"></div></div>
+  <div class="grid2">${id?'':`<div class="field"><label>Opening Stock</label><input type="number" id="pQ" value="0"></div>`}
+  <div class="field"><label>Image path (optional)</label><input id="pI" value="${esc(p.img)}" placeholder="../Premium Black.jpg"></div></div>
+  ${id?'<div class="muted">To change stock quantity, use Purchase or Stock Adjustment.</div>':''}
+  <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveProduct('${id||''}')">Save</button></div>`);
+}
+function saveProduct(id){
+  const name=$('pN').value.trim();if(!name)return alert('Enter product name');
+  const d={name,variant:$('pV').value.trim(),sku:$('pS').value.trim(),cost:num($('pC').value),price:num($('pP').value),reorder:num($('pR').value),img:$('pI').value.trim()};
+  if(id)Object.assign(byId(S.products,id),d);else S.products.push({id:uid(),...d,stock:num($('pQ').value)});
+  save();closeModal();toast('Product saved');route();
+}
+function delProduct(id){
+  const used=S.sales.some(s=>s.items.some(i=>i.pid===id))||S.purchases.some(p=>p.items.some(i=>i.pid===id));
+  if(used)return alert('This product has sales/purchase history and cannot be deleted. Set its stock to 0 instead.');
+  if(!confirm('Delete this product?'))return;S.products=S.products.filter(p=>p.id!==id);save();route();
+}
+function adjustForm(){
+  openModal(`<h2>Stock Adjustment</h2><div class="muted" style="margin-bottom:10px">For damaged, lost, gifted, or counted-stock corrections. Use minus (−) to reduce.</div>
+  <div class="grid3"><div class="field"><label>Product</label><select id="aP">${productOpts('')}</select></div>
+  <div class="field"><label>Quantity (+ / −)</label><input type="number" id="aQ" placeholder="-2"></div>
+  <div class="field"><label>Reason</label><select id="aR"><option>Damaged</option><option>Lost / Missing</option><option>Gift / Sample</option><option>Stock count correction</option><option>Customer return</option><option>Opening stock</option></select></div></div>
+  <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveAdjust()">Save</button></div>`);
+}
+function saveAdjust(){
+  const p=byId(S.products,$('aP').value),q=num($('aQ').value);if(!p||!q)return alert('Select product and quantity');
+  p.stock+=q;S.adjust.push({id:uid(),date:today(),pid:p.id,qty:q,reason:$('aR').value});save();closeModal();toast('Stock adjusted');route();
+}
+
+/* ---- Customers / Suppliers ---- */
+function partyView(kind){
+  const isC=kind==='customer',arr=isC?S.customers:S.suppliers,bal=isC?custBalance:suppBalance;
+  const tot=arr.reduce((a,x)=>a+bal(x.id),0);
+  $('view').innerHTML=`<h1>${isC?'Customers <span class="muted" style="font-size:15px">کسٹمرز</span>':'Suppliers <span class="muted" style="font-size:15px">سپلائرز</span>'}</h1>
+  <div class="sub">${isC?'Customer list and outstanding balances (Udhaar / Lena)':'Supplier list and amounts you owe (Dena)'}</div>
+  <div class="row between" style="margin-bottom:14px"><b>Total ${isC?'receivable':'payable'}: <span class="${isC?'pos':'neg'}">${rs(tot)}</span></b>
+  <button class="primary" onclick="${isC?'customerForm':'supplierForm'}()">+ Add ${isC?'Customer':'Supplier'}</button></div>
+  <div class="panel tbl"><table><tr><th>Name</th><th>Phone</th><th>City</th><th class="n">${isC?'Total Purchases':'Total Bought'}</th><th class="n">Balance</th><th></th></tr>
+  ${arr.map(x=>{const b=bal(x.id);const total=isC?S.sales.filter(s=>s.customerId===x.id).reduce((a,s)=>a+saleTotal(s),0):S.purchases.filter(p=>p.supplierId===x.id).reduce((a,p)=>a+purTotal(p),0);
+  return `<tr><td>${esc(x.name)}</td><td>${x.phone?`<a href="https://wa.me/${esc(x.phone.replace(/\D/g,'').replace(/^0/,'92'))}" target="_blank">${esc(x.phone)}</a>`:''}</td><td>${esc(x.city)}</td><td class="n">${rs(total)}</td>
+  <td class="n ${b>0.5?(isC?'pos':'neg'):''}">${rs(b)}</td><td style="white-space:nowrap"><button class="sm" onclick="ledger('${kind}','${x.id}')">Ledger</button> ${b>0.5?`<button class="sm" onclick="paymentForm('${kind}','${x.id}')">${isC?'Receive':'Pay'}</button>`:''} ${x.id!=='walkin'?`<button class="sm" onclick="${isC?'customerForm':'supplierForm'}('${x.id}')">Edit</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">None yet.</td></tr>'}</table></div>`;
+}
+VIEWS.customers=()=>partyView('customer');
+VIEWS.suppliers=()=>partyView('supplier');
+function partyForm(kind,id){
+  const arr=kind==='customer'?S.customers:S.suppliers,x=id?byId(arr,id):{name:'',phone:'',city:''};
+  openModal(`<h2>${id?'Edit':'Add'} ${kind==='customer'?'Customer':'Supplier'}</h2>
+  <div class="grid3"><div class="field"><label>Name</label><input id="cN" value="${esc(x.name)}"></div><div class="field"><label>Phone / WhatsApp</label><input id="cP" value="${esc(x.phone)}" placeholder="03xx-xxxxxxx"></div><div class="field"><label>City</label><input id="cC" value="${esc(x.city)}"></div></div>
+  <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveParty('${kind}','${id||''}')">Save</button></div>`);
+}
+const customerForm=id=>partyForm('customer',id),supplierForm=id=>partyForm('supplier',id);
+function saveParty(kind,id){
+  const arr=kind==='customer'?S.customers:S.suppliers,name=$('cN').value.trim();if(!name)return alert('Enter name');
+  const d={name,phone:$('cP').value.trim(),city:$('cC').value.trim()};
+  if(id)Object.assign(byId(arr,id),d);else arr.push({id:uid(),...d});save();closeModal();toast('Saved');route();
+}
+function paymentForm(kind,id){
+  const isC=kind==='customer',x=byId(isC?S.customers:S.suppliers,id),b=isC?custBalance(id):suppBalance(id);
+  openModal(`<h2>${isC?'Receive Payment from':'Pay to'} ${esc(x.name)}</h2><div class="muted" style="margin-bottom:10px">Outstanding: ${rs(b)}</div>
+  <div class="grid4"><div class="field"><label>Date</label><input type="date" id="yD" value="${today()}"></div><div class="field"><label>Amount</label><input type="number" id="yA" value="${Math.round(b)}"></div>
+  <div class="field"><label>Method</label><select id="yM">${methodOpts('Cash').replace('<option>COD (pending)</option>','')}</select></div><div class="field"><label>Note</label><input id="yN"></div></div>
+  <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="savePayment('${kind}','${id}')">Save</button></div>`);
+}
+function savePayment(kind,id){
+  const a=num($('yA').value);if(a<=0)return alert('Enter amount');
+  S.payments.push({id:uid(),date:$('yD').value||today(),party:kind,partyId:id,amount:a,method:$('yM').value,note:$('yN').value});save();closeModal();toast('Payment recorded');route();
+}
+function ledger(kind,id){
+  const isC=kind==='customer',x=byId(isC?S.customers:S.suppliers,id);const rows=[];
+  if(isC)S.sales.filter(s=>s.customerId===id).forEach(s=>{rows.push({d:s.date,t:'Sale '+s.no,dr:saleTotal(s),cr:0});if(num(s.paid))rows.push({d:s.date,t:'Paid on '+s.no+' ('+s.method+')',dr:0,cr:num(s.paid)})});
+  else S.purchases.filter(p=>p.supplierId===id).forEach(p=>{rows.push({d:p.date,t:'Purchase '+p.no,dr:purTotal(p),cr:0});if(num(p.paid))rows.push({d:p.date,t:'Paid on '+p.no+' ('+p.method+')',dr:0,cr:num(p.paid)})});
+  S.payments.filter(p=>p.party===kind&&p.partyId===id).forEach(p=>rows.push({d:p.date,t:'Payment ('+p.method+') '+(p.note||''),dr:0,cr:num(p.amount),pid:p.id}));
+  rows.sort((a,b)=>a.d.localeCompare(b.d));let bal=0;
+  openModal(`<h2>Ledger — ${esc(x.name)}</h2><div class="tbl"><table><tr><th>Date</th><th>Details</th><th class="n">Bill</th><th class="n">Paid</th><th class="n">Balance</th><th></th></tr>
+  ${rows.map(r=>{bal+=r.dr-r.cr;return `<tr><td>${r.d}</td><td>${esc(r.t)}</td><td class="n">${r.dr?rs(r.dr):''}</td><td class="n">${r.cr?rs(r.cr):''}</td><td class="n"><b>${rs(bal)}</b></td><td>${r.pid?`<button class="sm danger" onclick="if(confirm('Delete payment?')){S.payments=S.payments.filter(p=>p.id!=='${r.pid}');save();ledger('${kind}','${id}');route()}">✕</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">No transactions.</td></tr>'}</table></div>
+  <div class="foot"><button onclick="closeModal()">Close</button></div>`);
+}
+
+/* ---- Expenses ---- */
+VIEWS.expenses=()=>{
+  const m=VIEWS.expenses.m||today().slice(0,7);
+  const list=S.expenses.filter(e=>e.date.startsWith(m)).slice().reverse();
+  const tot=list.reduce((a,e)=>a+num(e.amount),0);
+  $('view').innerHTML=`<h1>Expenses <span class="muted" style="font-size:15px">اخراجات</span></h1><div class="sub">Rent, salaries, courier, ads, packing and other running costs</div>
+  <div class="row between" style="margin-bottom:14px"><div class="row"><label style="margin:0">Month</label><input type="month" style="width:170px" value="${m}" onchange="VIEWS.expenses.m=this.value;VIEWS.expenses()"></div><button class="primary" onclick="expenseForm()">+ Add Expense</button></div>
+  <div class="panel"><div class="row between" style="margin-bottom:8px"><span class="muted">${list.length} entries</span><b>Total: ${rs(tot)}</b></div>
+  ${list.length?`<table><tr><th>Date</th><th>Category</th><th>Note</th><th>Method</th><th class="n">Amount</th><th></th></tr>${list.map(e=>`<tr><td>${e.date}</td><td>${esc(e.category)}</td><td>${esc(e.note)}</td><td>${esc(e.method)}</td><td class="n">${rs(e.amount)}</td><td><button class="sm danger" onclick="if(confirm('Delete expense?')){S.expenses=S.expenses.filter(x=>x.id!=='${e.id}');save();route()}">✕</button></td></tr>`).join('')}</table>`:'<div class="muted">No expenses this month.</div>'}</div>`;
+};
+function expenseForm(){
+  openModal(`<h2>Add Expense</h2><div class="grid4">
+  <div class="field"><label>Date</label><input type="date" id="eD" value="${today()}"></div>
+  <div class="field"><label>Category</label><select id="eC">${EXP_CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <div class="field"><label>Amount</label><input type="number" id="eA"></div>
+  <div class="field"><label>Paid From</label><select id="eM">${methodOpts('Cash').replace('<option>COD (pending)</option>','')}</select></div></div>
+  <div class="field"><label>Note</label><input id="eN"></div>
+  <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveExpense()">Save</button></div>`);
+}
+function saveExpense(){
+  const a=num($('eA').value);if(a<=0)return alert('Enter amount');
+  S.expenses.push({id:uid(),date:$('eD').value||today(),category:$('eC').value,amount:a,method:$('eM').value,note:$('eN').value});save();closeModal();toast('Expense saved');route();
+}
+
+/* ---- Finance ---- */
+VIEWS.finance=()=>{
+  const f=VIEWS.finance.f||monthStart(),t=VIEWS.finance.t||today();
+  const r=pnl(f,t),acc=accountBalances();
+  // cash book for range
+  const cb=[];
+  S.sales.forEach(s=>num(s.paid)&&cb.push({d:s.date,t:'Sale '+s.no,m:s.method,in:num(s.paid),out:0}));
+  S.payments.forEach(p=>{const x=byId(p.party==='customer'?S.customers:S.suppliers,p.partyId);cb.push({d:p.date,t:(p.party==='customer'?'Received from ':'Paid to ')+(x?x.name:''),m:p.method,in:p.party==='customer'?num(p.amount):0,out:p.party==='supplier'?num(p.amount):0})});
+  S.purchases.forEach(p=>num(p.paid)&&cb.push({d:p.date,t:'Purchase '+p.no,m:p.method,in:0,out:num(p.paid)}));
+  S.expenses.forEach(e=>cb.push({d:e.date,t:'Expense: '+e.category+(e.note?' — '+e.note:''),m:e.method,in:0,out:num(e.amount)}));
+  const rows=cb.filter(x=>inRange(x.d,f,t)&&!x.m.startsWith('COD')).sort((a,b)=>b.d.localeCompare(a.d));
+  const tin=rows.reduce((a,x)=>a+x.in,0),tout=rows.reduce((a,x)=>a+x.out,0);
+  const recv=S.customers.reduce((a,c)=>a+Math.max(0,custBalance(c.id)),0),pay=S.suppliers.reduce((a,c)=>a+Math.max(0,suppBalance(c.id)),0);
+  const stockVal=S.products.reduce((a,p)=>a+Math.max(0,p.stock)*p.cost,0),cash=Object.values(acc).reduce((a,b)=>a+b,0);
+  $('view').innerHTML=`<h1>Finance & Reports <span class="muted" style="font-size:15px">فنانس</span></h1><div class="sub">Profit & Loss, cash/bank balances and cash book</div>
+  <div class="row" style="margin-bottom:16px"><label style="margin:0">From</label><input type="date" style="width:160px" value="${f}" onchange="VIEWS.finance.f=this.value;VIEWS.finance()"><label style="margin:0">To</label><input type="date" style="width:160px" value="${t}" onchange="VIEWS.finance.t=this.value;VIEWS.finance()">
+  <button class="sm" onclick="VIEWS.finance.f=today();VIEWS.finance.t=today();VIEWS.finance()">Today</button><button class="sm" onclick="VIEWS.finance.f=monthStart();VIEWS.finance.t=today();VIEWS.finance()">This Month</button><button class="sm" onclick="VIEWS.finance.f=today().slice(0,4)+'-01-01';VIEWS.finance.t=today();VIEWS.finance()">This Year</button><button class="sm" onclick="VIEWS.finance.f='';VIEWS.finance.t='';VIEWS.finance()">All Time</button></div>
+  <div class="grid2">
+   <div class="panel"><h3>Profit & Loss</h3><table>
+    <tr><td>Sales (after discount) — ${r.count} orders</td><td class="n">${rs(r.revenue)}</td></tr>
+    <tr><td>Delivery charges collected</td><td class="n">${rs(r.delivery)}</td></tr>
+    <tr><td>Less: Cost of goods sold</td><td class="n neg">- ${rs(r.cogs)}</td></tr>
+    <tr><td><b>Gross Profit</b></td><td class="n"><b>${rs(r.gross)}</b></td></tr>
+    ${Object.entries(r.byCat).map(([c,v])=>`<tr><td class="muted">&nbsp;&nbsp;${esc(c)}</td><td class="n neg">- ${rs(v)}</td></tr>`).join('')}
+    <tr><td>Total expenses</td><td class="n neg">- ${rs(r.expTotal)}</td></tr>
+    <tr><td style="color:var(--gold2);font-size:16px"><b>Net Profit</b></td><td class="n ${r.net>=0?'pos':'neg'}" style="font-size:16px"><b>${rs(r.net)}</b></td></tr></table></div>
+   <div class="panel"><h3>Balances (today)</h3><table>
+    ${Object.entries(acc).map(([m,v])=>`<tr><td>${m}</td><td class="n ${v<0?'neg':''}">${rs(v)}</td></tr>`).join('')}
+    <tr><td><b>Total Cash & Accounts</b></td><td class="n"><b>${rs(cash)}</b></td></tr>
+    <tr><td>Stock value (at cost)</td><td class="n">${rs(stockVal)}</td></tr>
+    <tr><td>Receivable from customers</td><td class="n pos">${rs(recv)}</td></tr>
+    <tr><td>Payable to suppliers</td><td class="n neg">- ${rs(pay)}</td></tr>
+    <tr><td style="color:var(--gold2)"><b>Business Net Worth</b></td><td class="n" style="color:var(--gold2)"><b>${rs(cash+stockVal+recv-pay)}</b></td></tr></table>
+    <div class="muted" style="margin-top:8px;font-size:12px">Set opening balances in Settings.</div></div>
+  </div>
+  <div class="panel"><h3>Cash Book</h3><div class="row between" style="margin-bottom:8px"><span>In: <b class="pos">${rs(tin)}</b> &nbsp; Out: <b class="neg">${rs(tout)}</b> &nbsp; Net: <b>${rs(tin-tout)}</b></span><button class="sm" onclick='exportCSV()'>Export CSV</button></div>
+  <div class="tbl"><table><tr><th>Date</th><th>Details</th><th>Method</th><th class="n">In</th><th class="n">Out</th></tr>
+  ${rows.map(x=>`<tr><td>${x.d}</td><td>${esc(x.t)}</td><td>${esc(x.m)}</td><td class="n pos">${x.in?rs(x.in):''}</td><td class="n neg">${x.out?rs(x.out):''}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No entries in this period.</td></tr>'}</table></div></div>`;
+  VIEWS.finance.rows=rows;
+};
+function exportCSV(){
+  const rows=VIEWS.finance.rows||[];const csv=['Date,Details,Method,In,Out',...rows.map(r=>[r.d,'"'+r.t.replace(/"/g,'""')+'"',r.m,r.in,r.out].join(','))].join('\n');
+  download('cashbook.csv',csv,'text/csv');
+}
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click()}
+
+/* ---- Settings ---- */
+VIEWS.settings=()=>{
+  const st=S.settings;
+  $('view').innerHTML=`<h1>Settings & Backup <span class="muted" style="font-size:15px">سیٹنگز</span></h1><div class="sub">Business details, opening balances and data backup</div>
+  <div class="panel"><h3>Business Details (shown on invoice)</h3>
+   <div class="grid3"><div class="field"><label>Business Name</label><input id="sN" value="${esc(st.name)}"></div><div class="field"><label>Phone / WhatsApp</label><input id="sP" value="${esc(st.phone)}"></div><div class="field"><label>Address</label><input id="sA" value="${esc(st.address)}"></div></div>
+   <div class="field"><label>Invoice Footer</label><input id="sF" value="${esc(st.footer)}"></div>
+   <h3 style="margin-top:14px">Opening Balances</h3>
+   <div class="grid4">${Object.keys(st.opening).map(m=>`<div class="field"><label>${m}</label><input type="number" data-open="${m}" value="${st.opening[m]}"></div>`).join('')}</div>
+   <button class="primary" onclick="saveSettings()">Save Settings</button></div>
+  <div class="panel"><h3>Backup & Restore</h3>
+   <p class="muted">Your data is saved in this browser on this device. Download a backup regularly (e.g. weekly) and keep it in Google Drive or WhatsApp.</p>
+   <div class="row"><button class="primary" onclick="download('mr-store-backup-'+today()+'.json',JSON.stringify(S),'application/json')">⬇ Download Backup</button>
+   <label class="btn" style="display:inline-block;color:var(--text);font-size:13px;margin:0;cursor:pointer">⬆ Restore Backup<input type="file" accept=".json" style="display:none" onchange="restore(this.files[0])"></label>
+   <button class="danger" onclick="if(confirm('This will ERASE ALL data. Download a backup first. Continue?')&&confirm('Are you absolutely sure?')){S=seed();save();route();toast('Data reset')}">Reset All Data</button></div></div>`;
+};
+function saveSettings(){
+  const st=S.settings;st.name=$('sN').value;st.phone=$('sP').value;st.address=$('sA').value;st.footer=$('sF').value;
+  document.querySelectorAll('[data-open]').forEach(i=>st.opening[i.dataset.open]=num(i.value));save();toast('Settings saved');route();
+}
+function restore(file){
+  if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products||!d.sales)throw 0;if(!confirm('Replace current data with this backup?'))return;S=d;save();route();toast('Backup restored')}catch(e){alert('Invalid backup file')}};r.readAsText(file);
+}
+
+route();
+</script>
+</body>
+</html>
