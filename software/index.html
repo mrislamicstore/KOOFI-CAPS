@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <title>MR Islamic Store — Business Manager</title>
 <style>
 :root{
@@ -14,14 +15,14 @@
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
 a{color:var(--gold2)}
 .app{display:flex;min-height:100vh}
-aside{width:230px;background:#09090a;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+aside{width:230px;background:#09090a;border-inline-end:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
 .brand{padding:6px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .brand b{display:block;color:var(--gold);font-size:17px;letter-spacing:1.5px}
 .brand small{color:var(--muted);font-size:11px;letter-spacing:2px}
 nav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;color:var(--text);text-decoration:none;margin-bottom:2px}
 nav a span.ur{color:var(--muted);font-size:12px}
 nav a:hover{background:var(--panel2)}
-nav a.active{background:linear-gradient(90deg,rgba(201,167,74,.22),rgba(201,167,74,.05));color:var(--gold2);border-left:3px solid var(--gold)}
+nav a.active{background:linear-gradient(90deg,rgba(201,167,74,.22),rgba(201,167,74,.05));color:var(--gold2);border-inline-start:3px solid var(--gold)}
 main{flex:1;padding:24px 28px;min-width:0}
 h1{font-size:22px;margin:0 0 4px;color:var(--gold2);font-weight:600}
 .sub{color:var(--muted);margin-bottom:20px}
@@ -36,9 +37,9 @@ h1{font-size:22px;margin:0 0 4px;color:var(--gold2);font-weight:600}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
 .panel h3{margin:0 0 12px;font-size:15px;color:var(--gold)}
 table{width:100%;border-collapse:collapse}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
 th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.6px;background:var(--panel2)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n,th.n{white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}
 tr:hover td{background:rgba(255,255,255,.02)}
 .tbl{overflow:auto}
 button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit}
@@ -68,7 +69,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .modal .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 .lines td{padding:5px}
 .lines input,.lines select{padding:6px 8px}
-.totals{margin-left:auto;width:300px}
+.totals{margin-inline-start:auto;width:300px}
 .totals div{display:flex;justify-content:space-between;padding:4px 0}
 .totals .grand{border-top:1px solid var(--gold);margin-top:6px;padding-top:8px;font-size:17px;color:var(--gold2);font-weight:600}
 .search{max-width:260px}
@@ -76,9 +77,20 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .menu-btn{display:none}
+.langbtn{margin-top:10px;width:100%;border-color:rgba(201,167,74,.5);color:var(--gold2)}
+html[lang=ur] body{font-family:"Noto Naskh Arabic","Jameel Noori Nastaleeq","Segoe UI",Tahoma,sans-serif;font-size:15px}
+html[lang=ur] .hur{display:none}
+html[lang=ur] th,html[lang=ur] .card .k{text-transform:none;letter-spacing:0;font-size:13px}
+html[lang=ur] .brand b,html[lang=ur] .brand small{letter-spacing:0}
+input[type=number],input[type=date],input[type=month]{direction:ltr}
+#print{direction:ltr}
+html[dir=rtl] td.n,html[dir=rtl] th.n,html[dir=rtl] .card .v,html[dir=rtl] .totals span+span{direction:ltr;text-align:left}
+html[dir=rtl] .card .v{text-align:right}
 @media (max-width:860px){
   aside{position:fixed;left:-240px;z-index:40;transition:left .2s}
   aside.open{left:0}
+  html[dir=rtl] aside{left:auto;right:-240px;transition:right .2s}
+  html[dir=rtl] aside.open{right:0}
   .menu-btn{display:inline-block;margin-bottom:12px}
   main{padding:16px}
   .grid3,.grid4{grid-template-columns:1fr 1fr}
@@ -97,8 +109,8 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 <body>
 <div class="app">
   <aside id="side">
-    <div class="brand"><b id="brandName">MR ISLAMIC STORE</b><small>BUSINESS MANAGER</small></div>
-    <nav id="nav"></nav>
+    <div class="brand"><b id="brandName">MR ISLAMIC STORE</b><small>BUSINESS MANAGER</small><button class="sm langbtn" id="langBtn" data-notr onclick="toggleLang()"></button></div>
+    <nav id="nav" data-notr></nav>
   </aside>
   <main>
     <button class="menu-btn" onclick="document.getElementById('side').classList.toggle('open')">☰ Menu</button>
@@ -107,7 +119,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 </div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
-<div id="print"></div>
+<div id="print" data-notr></div>
 
 <script>
 /* ============ STORAGE ============ */
@@ -182,7 +194,7 @@ function pnl(f,t){
   const byCat={};exps.forEach(e=>byCat[e.category]=(byCat[e.category]||0)+num(e.amount));
   return {count:sales.length,revenue,delivery,cogs,gross:revenue+delivery-cogs,expTotal,byCat,net:revenue+delivery-cogs-expTotal};
 }
-const methodOpts=(sel)=>METHODS.map(m=>`<option ${m===sel?'selected':''}>${m}</option>`).join('');
+const methodOpts=(sel,noCod)=>METHODS.filter(m=>!(noCod&&m.startsWith('COD'))).map(m=>`<option value="${m}" ${m===sel?'selected':''}>${m}</option>`).join('');
 const productOpts=(sel)=>`<option value="">— select product —</option>`+S.products.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(pName(p))} (stock ${p.stock})</option>`).join('');
 
 /* ============ ROUTER ============ */
@@ -199,7 +211,7 @@ const ROUTES=[
 ];
 function route(){
   const r=(location.hash.slice(1)||'dashboard');
-  $('nav').innerHTML=ROUTES.map(([k,en,ur])=>`<a href="#${k}" class="${k===r?'active':''}"><span>${en}</span><span class="ur">${ur}</span></a>`).join('');
+  $('nav').innerHTML=ROUTES.map(([k,en,ur])=>`<a href="#${k}" class="${k===r?'active':''}">${LANG==='ur'?`<span>${UR_NAV[k]||ur}</span>`:`<span>${en}</span><span class="ur">${ur}</span>`}</a>`).join('');
   $('brandName').textContent=S.settings.name||'MR ISLAMIC STORE';
   $('side').classList.remove('open');
   (VIEWS[r]||VIEWS.dashboard)();
@@ -222,7 +234,7 @@ VIEWS.dashboard=()=>{
   const qty={};S.sales.filter(s=>s.date>=m).forEach(s=>s.items.forEach(i=>qty[i.pid]=(qty[i.pid]||0)+i.qty));
   const top=Object.entries(qty).sort((a,b)=>b[1]-a[1]).slice(0,6);const maxQ=top.length?top[0][1]:1;
   $('view').innerHTML=`
-  <h1>Dashboard</h1><div class="sub">${new Date().toDateString()} — overview of your business</div>
+  <h1>Dashboard</h1><div class="sub">${LANG==='ur'?new Date().toLocaleDateString('ur-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):new Date().toDateString()} — overview of your business</div>
   <div class="cards">
     <div class="card gold"><div class="k">Today's Sales</div><div class="v">${rs(d.revenue+d.delivery)}</div><div class="muted">${d.count} orders</div></div>
     <div class="card gold"><div class="k">This Month Sales</div><div class="v">${rs(mo.revenue+mo.delivery)}</div><div class="muted">${mo.count} orders</div></div>
@@ -259,7 +271,7 @@ VIEWS.sales=()=>{
   const q=(VIEWS.sales.q||'').toLowerCase(),f=VIEWS.sales.f||'',t=VIEWS.sales.t||'';
   const list=S.sales.filter(s=>inRange(s.date,f,t)&&(!q||(s.no+' '+(byId(S.customers,s.customerId)||{}).name).toLowerCase().includes(q))).slice().reverse();
   const tot=list.reduce((a,s)=>a+saleTotal(s),0);
-  $('view').innerHTML=`<h1>Sales <span class="muted" style="font-size:15px">سیل</span></h1><div class="sub">Create invoices — stock reduces automatically</div>
+  $('view').innerHTML=`<h1>Sales <span class="muted hur" style="font-size:15px">سیل</span></h1><div class="sub">Create invoices — stock reduces automatically</div>
   <div class="row between" style="margin-bottom:14px"><div class="row">
     <input class="search" placeholder="Search invoice / customer" value="${esc(VIEWS.sales.q||'')}" oninput="VIEWS.sales.q=this.value;VIEWS.sales()">
     <input type="date" style="width:150px" value="${f}" onchange="VIEWS.sales.f=this.value;VIEWS.sales()"> to
@@ -391,7 +403,7 @@ function printSale(id){
 /* ---- Purchases ---- */
 VIEWS.purchases=()=>{
   const list=S.purchases.slice().reverse();
-  $('view').innerHTML=`<h1>Purchases <span class="muted" style="font-size:15px">پرچیز</span></h1><div class="sub">Record stock bought from suppliers — stock & average cost update automatically</div>
+  $('view').innerHTML=`<h1>Purchases <span class="muted hur" style="font-size:15px">پرچیز</span></h1><div class="sub">Record stock bought from suppliers — stock & average cost update automatically</div>
   <div class="row between" style="margin-bottom:14px"><span class="muted">${list.length} purchases · Total ${rs(list.reduce((a,p)=>a+purTotal(p),0))}</span><button class="primary" onclick="purchaseForm()">+ New Purchase</button></div>
   <div class="panel">${list.length?`<div class="tbl"><table><tr><th>Bill #</th><th>Date</th><th>Supplier</th><th>Units</th><th class="n">Total</th><th class="n">Paid</th><th>Status</th><th>Method</th><th></th></tr>
   ${list.map(p=>{const tot=purTotal(p),due=tot-num(p.paid),s=byId(S.suppliers,p.supplierId);return `<tr><td>${esc(p.no)}</td><td>${p.date}</td><td>${esc(s?s.name:'-')}</td><td>${p.items.reduce((a,i)=>a+i.qty,0)}</td><td class="n">${rs(tot)}</td><td class="n">${rs(p.paid)}</td><td>${due>0.5?`<span class="tag due">Due ${rs(due)}</span>`:'<span class="tag ok">Paid</span>'}</td><td>${esc(p.method)}</td><td><button class="sm danger" onclick="delPurchase('${p.id}')">✕</button></td></tr>`}).join('')}</table></div>`:'<div class="muted">No purchases recorded.</div>'}</div>`;
@@ -404,7 +416,7 @@ function purchaseForm(){
     <div class="field"><label>Date</label><input type="date" id="fDate" value="${today()}"></div>
     <div class="field"><label>Supplier</label><select id="fSupp">${S.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
     <div class="field"><label>Supplier Bill #</label><input id="fRef"></div>
-    <div class="field"><label>Payment Method</label><select id="fMethod">${methodOpts('Cash').replace('<option>COD (pending)</option>','')}</select></div>
+    <div class="field"><label>Payment Method</label><select id="fMethod">${methodOpts('Cash',1)}</select></div>
   </div>
   <div id="linesBox">${linesHtml('purchase')}</div>
   <div class="row" style="margin-top:14px;align-items:flex-start">
@@ -437,7 +449,7 @@ function delPurchase(id){
 VIEWS.inventory=()=>{
   const q=(VIEWS.inventory.q||'').toLowerCase();
   const list=S.products.filter(p=>!q||(pName(p)+' '+p.sku).toLowerCase().includes(q));
-  $('view').innerHTML=`<h1>Inventory <span class="muted" style="font-size:15px">انوینٹری</span></h1><div class="sub">Products, stock levels and pricing</div>
+  $('view').innerHTML=`<h1>Inventory <span class="muted hur" style="font-size:15px">انوینٹری</span></h1><div class="sub">Products, stock levels and pricing</div>
   <div class="row between" style="margin-bottom:14px"><input class="search" placeholder="Search product / SKU" value="${esc(VIEWS.inventory.q||'')}" oninput="VIEWS.inventory.q=this.value;VIEWS.inventory();setTimeout(()=>{const i=document.querySelector('.search');i.focus();i.setSelectionRange(99,99)})">
   <div class="row"><button onclick="adjustForm()">Stock Adjustment</button><button class="primary" onclick="productForm()">+ Add Product</button></div></div>
   <div class="panel tbl"><table><tr><th></th><th>SKU</th><th>Product</th><th class="n">Cost</th><th class="n">Sale Price</th><th class="n">Margin</th><th class="n">Stock</th><th class="n">Stock Value</th><th>Status</th><th></th></tr>
@@ -477,7 +489,7 @@ function adjustForm(){
   openModal(`<h2>Stock Adjustment</h2><div class="muted" style="margin-bottom:10px">For damaged, lost, gifted, or counted-stock corrections. Use minus (−) to reduce.</div>
   <div class="grid3"><div class="field"><label>Product</label><select id="aP">${productOpts('')}</select></div>
   <div class="field"><label>Quantity (+ / −)</label><input type="number" id="aQ" placeholder="-2"></div>
-  <div class="field"><label>Reason</label><select id="aR"><option>Damaged</option><option>Lost / Missing</option><option>Gift / Sample</option><option>Stock count correction</option><option>Customer return</option><option>Opening stock</option></select></div></div>
+  <div class="field"><label>Reason</label><select id="aR"><option value="Damaged">Damaged</option><option value="Lost / Missing">Lost / Missing</option><option value="Gift / Sample">Gift / Sample</option><option value="Stock count correction">Stock count correction</option><option value="Customer return">Customer return</option><option value="Opening stock">Opening stock</option></select></div></div>
   <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveAdjust()">Save</button></div>`);
 }
 function saveAdjust(){
@@ -489,7 +501,7 @@ function saveAdjust(){
 function partyView(kind){
   const isC=kind==='customer',arr=isC?S.customers:S.suppliers,bal=isC?custBalance:suppBalance;
   const tot=arr.reduce((a,x)=>a+bal(x.id),0);
-  $('view').innerHTML=`<h1>${isC?'Customers <span class="muted" style="font-size:15px">کسٹمرز</span>':'Suppliers <span class="muted" style="font-size:15px">سپلائرز</span>'}</h1>
+  $('view').innerHTML=`<h1>${isC?'Customers <span class="muted hur" style="font-size:15px">کسٹمرز</span>':'Suppliers <span class="muted hur" style="font-size:15px">سپلائرز</span>'}</h1>
   <div class="sub">${isC?'Customer list and outstanding balances (Udhaar / Lena)':'Supplier list and amounts you owe (Dena)'}</div>
   <div class="row between" style="margin-bottom:14px"><b>Total ${isC?'receivable':'payable'}: <span class="${isC?'pos':'neg'}">${rs(tot)}</span></b>
   <button class="primary" onclick="${isC?'customerForm':'supplierForm'}()">+ Add ${isC?'Customer':'Supplier'}</button></div>
@@ -516,7 +528,7 @@ function paymentForm(kind,id){
   const isC=kind==='customer',x=byId(isC?S.customers:S.suppliers,id),b=isC?custBalance(id):suppBalance(id);
   openModal(`<h2>${isC?'Receive Payment from':'Pay to'} ${esc(x.name)}</h2><div class="muted" style="margin-bottom:10px">Outstanding: ${rs(b)}</div>
   <div class="grid4"><div class="field"><label>Date</label><input type="date" id="yD" value="${today()}"></div><div class="field"><label>Amount</label><input type="number" id="yA" value="${Math.round(b)}"></div>
-  <div class="field"><label>Method</label><select id="yM">${methodOpts('Cash').replace('<option>COD (pending)</option>','')}</select></div><div class="field"><label>Note</label><input id="yN"></div></div>
+  <div class="field"><label>Method</label><select id="yM">${methodOpts('Cash',1)}</select></div><div class="field"><label>Note</label><input id="yN"></div></div>
   <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="savePayment('${kind}','${id}')">Save</button></div>`);
 }
 function savePayment(kind,id){
@@ -539,7 +551,7 @@ VIEWS.expenses=()=>{
   const m=VIEWS.expenses.m||today().slice(0,7);
   const list=S.expenses.filter(e=>e.date.startsWith(m)).slice().reverse();
   const tot=list.reduce((a,e)=>a+num(e.amount),0);
-  $('view').innerHTML=`<h1>Expenses <span class="muted" style="font-size:15px">اخراجات</span></h1><div class="sub">Rent, salaries, courier, ads, packing and other running costs</div>
+  $('view').innerHTML=`<h1>Expenses <span class="muted hur" style="font-size:15px">اخراجات</span></h1><div class="sub">Rent, salaries, courier, ads, packing and other running costs</div>
   <div class="row between" style="margin-bottom:14px"><div class="row"><label style="margin:0">Month</label><input type="month" style="width:170px" value="${m}" onchange="VIEWS.expenses.m=this.value;VIEWS.expenses()"></div><button class="primary" onclick="expenseForm()">+ Add Expense</button></div>
   <div class="panel"><div class="row between" style="margin-bottom:8px"><span class="muted">${list.length} entries</span><b>Total: ${rs(tot)}</b></div>
   ${list.length?`<table><tr><th>Date</th><th>Category</th><th>Note</th><th>Method</th><th class="n">Amount</th><th></th></tr>${list.map(e=>`<tr><td>${e.date}</td><td>${esc(e.category)}</td><td>${esc(e.note)}</td><td>${esc(e.method)}</td><td class="n">${rs(e.amount)}</td><td><button class="sm danger" onclick="if(confirm('Delete expense?')){S.expenses=S.expenses.filter(x=>x.id!=='${e.id}');save();route()}">✕</button></td></tr>`).join('')}</table>`:'<div class="muted">No expenses this month.</div>'}</div>`;
@@ -547,9 +559,9 @@ VIEWS.expenses=()=>{
 function expenseForm(){
   openModal(`<h2>Add Expense</h2><div class="grid4">
   <div class="field"><label>Date</label><input type="date" id="eD" value="${today()}"></div>
-  <div class="field"><label>Category</label><select id="eC">${EXP_CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <div class="field"><label>Category</label><select id="eC">${EXP_CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
   <div class="field"><label>Amount</label><input type="number" id="eA"></div>
-  <div class="field"><label>Paid From</label><select id="eM">${methodOpts('Cash').replace('<option>COD (pending)</option>','')}</select></div></div>
+  <div class="field"><label>Paid From</label><select id="eM">${methodOpts('Cash',1)}</select></div></div>
   <div class="field"><label>Note</label><input id="eN"></div>
   <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveExpense()">Save</button></div>`);
 }
@@ -572,7 +584,7 @@ VIEWS.finance=()=>{
   const tin=rows.reduce((a,x)=>a+x.in,0),tout=rows.reduce((a,x)=>a+x.out,0);
   const recv=S.customers.reduce((a,c)=>a+Math.max(0,custBalance(c.id)),0),pay=S.suppliers.reduce((a,c)=>a+Math.max(0,suppBalance(c.id)),0);
   const stockVal=S.products.reduce((a,p)=>a+Math.max(0,p.stock)*p.cost,0),cash=Object.values(acc).reduce((a,b)=>a+b,0);
-  $('view').innerHTML=`<h1>Finance & Reports <span class="muted" style="font-size:15px">فنانس</span></h1><div class="sub">Profit & Loss, cash/bank balances and cash book</div>
+  $('view').innerHTML=`<h1>Finance & Reports <span class="muted hur" style="font-size:15px">فنانس</span></h1><div class="sub">Profit & Loss, cash/bank balances and cash book</div>
   <div class="row" style="margin-bottom:16px"><label style="margin:0">From</label><input type="date" style="width:160px" value="${f}" onchange="VIEWS.finance.f=this.value;VIEWS.finance()"><label style="margin:0">To</label><input type="date" style="width:160px" value="${t}" onchange="VIEWS.finance.t=this.value;VIEWS.finance()">
   <button class="sm" onclick="VIEWS.finance.f=today();VIEWS.finance.t=today();VIEWS.finance()">Today</button><button class="sm" onclick="VIEWS.finance.f=monthStart();VIEWS.finance.t=today();VIEWS.finance()">This Month</button><button class="sm" onclick="VIEWS.finance.f=today().slice(0,4)+'-01-01';VIEWS.finance.t=today();VIEWS.finance()">This Year</button><button class="sm" onclick="VIEWS.finance.f='';VIEWS.finance.t='';VIEWS.finance()">All Time</button></div>
   <div class="grid2">
@@ -607,7 +619,7 @@ function download(name,data,type){const a=document.createElement('a');a.href=URL
 /* ---- Settings ---- */
 VIEWS.settings=()=>{
   const st=S.settings;
-  $('view').innerHTML=`<h1>Settings & Backup <span class="muted" style="font-size:15px">سیٹنگز</span></h1><div class="sub">Business details, opening balances and data backup</div>
+  $('view').innerHTML=`<h1>Settings & Backup <span class="muted hur" style="font-size:15px">سیٹنگز</span></h1><div class="sub">Business details, opening balances and data backup</div>
   <div class="panel"><h3>Business Details (shown on invoice)</h3>
    <div class="grid3"><div class="field"><label>Business Name</label><input id="sN" value="${esc(st.name)}"></div><div class="field"><label>Phone / WhatsApp</label><input id="sP" value="${esc(st.phone)}"></div><div class="field"><label>Address</label><input id="sA" value="${esc(st.address)}"></div></div>
    <div class="field"><label>Invoice Footer</label><input id="sF" value="${esc(st.footer)}"></div>
@@ -627,6 +639,67 @@ function saveSettings(){
 function restore(file){
   if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products||!d.sales)throw 0;if(!confirm('Replace current data with this backup?'))return;S=d;save();route();toast('Backup restored')}catch(e){alert('Invalid backup file')}};r.readAsText(file);
 }
+
+/* ============ URDU / ENGLISH ============ */
+const LANG=localStorage.getItem('mrstore_lang')||'en';
+function toggleLang(){localStorage.setItem('mrstore_lang',LANG==='ur'?'en':'ur');location.reload()}
+const UR_NAV={dashboard:'ڈیش بورڈ',sales:'سیل',purchases:'خریداری (پرچیز)',inventory:'اسٹاک (انوینٹری)',customers:'کسٹمرز',suppliers:'سپلائرز',expenses:'اخراجات',finance:'حساب کتاب (فنانس)',settings:'سیٹنگز اور بیک اپ'};
+const UR={
+'BUSINESS MANAGER':'بزنس مینیجر','☰ Menu':'☰ مینو','Dashboard':'ڈیش بورڈ','Sales':'سیل','Purchases':'خریداری (پرچیز)','Inventory':'اسٹاک (انوینٹری)','Customers':'کسٹمرز','Suppliers':'سپلائرز','Expenses':'اخراجات','Finance & Reports':'حساب کتاب اور رپورٹس','Settings & Backup':'سیٹنگز اور بیک اپ',
+"Today's Sales":'آج کی سیل','This Month Sales':'اس مہینے کی سیل','Month Net Profit':'مہینے کا خالص منافع','Cash + Accounts':'کیش + اکاؤنٹس','Stock Value (cost)':'اسٹاک کی مالیت (لاگت)','Receivable (Lena)':'لینا ہے (وصولی)','Payable (Dena)':'دینا ہے (ادائیگی)','Low Stock Items':'کم اسٹاک والی اشیاء',
+'after expenses':'اخراجات کے بعد','all payment methods':'تمام ادائیگی کے طریقے','from customers':'کسٹمرز سے','to suppliers':'سپلائرز کو','at/below reorder level':'ری آرڈر لیول یا اس سے کم',
+'+ New Sale':'+ نئی سیل','+ New Purchase':'+ نئی خریداری','+ Add Expense':'+ خرچ درج کریں','+ Add Product':'+ نیا پروڈکٹ','+ Add Customer':'+ نیا کسٹمر','+ Add Supplier':'+ نیا سپلائر','+ Add item':'+ آئٹم شامل کریں','+ new':'+ نیا',
+'Top Selling (this month)':'سب سے زیادہ بکنے والے (اس مہینے)','Low Stock Alert':'کم اسٹاک الرٹ','Recent Sales':'حالیہ سیل','No sales yet this month.':'اس مہینے ابھی کوئی سیل نہیں ہوئی۔','All items are well stocked.':'تمام اشیاء کا اسٹاک ٹھیک ہے۔','No sales recorded.':'کوئی سیل درج نہیں۔',
+'Invoice':'انوائس','Date':'تاریخ','Customer':'کسٹمر','Items':'اشیاء','Total':'کل','Paid':'ادا شدہ','Status':'صورتحال','Method':'طریقہ','Print':'پرنٹ','Edit':'ترمیم','WhatsApp':'واٹس ایپ',
+'Create invoices — stock reduces automatically':'انوائس بنائیں — اسٹاک خود بخود کم ہو جائے گا','to':'سے','To':'تک','From':'از',
+'New Sale Invoice':'نئی سیل انوائس','Payment Method':'ادائیگی کا طریقہ','Product':'پروڈکٹ','Qty':'تعداد','Price':'قیمت','Cost':'لاگت','Amount':'رقم','— select product —':'— پروڈکٹ منتخب کریں —',
+'Discount (Rs)':'ڈسکاؤنٹ (روپے)','Delivery Charges (Rs)':'ڈیلیوری چارجز (روپے)','Amount Received (leave empty = full payment)':'وصول شدہ رقم (خالی چھوڑیں = پوری ادائیگی)','Note / Address / Tracking #':'نوٹ / پتہ / ٹریکنگ نمبر','Subtotal':'ذیلی کل',
+'Cancel':'منسوخ','Save':'محفوظ کریں','Save & Print':'محفوظ اور پرنٹ','Save & WhatsApp':'محفوظ اور واٹس ایپ','Close':'بند کریں',
+'Record stock bought from suppliers — stock & average cost update automatically':'سپلائرز سے خریدا گیا مال درج کریں — اسٹاک اور اوسط لاگت خود اپڈیٹ ہوں گے','No purchases recorded.':'کوئی خریداری درج نہیں۔','Bill #':'بل نمبر','Supplier':'سپلائر','Units':'تعداد','New Purchase':'نئی خریداری','Supplier Bill #':'سپلائر بل نمبر','Freight / Other Charges':'کرایہ / دیگر اخراجات','Amount Paid (empty = full)':'ادا شدہ رقم (خالی = پوری)','Save Purchase':'خریداری محفوظ کریں',
+'Products, stock levels and pricing':'پروڈکٹس، اسٹاک اور قیمتیں','Stock Adjustment':'اسٹاک میں تبدیلی','SKU':'کوڈ','Sale Price':'قیمت فروخت','Margin':'منافع %','Stock':'اسٹاک','Stock Value':'اسٹاک مالیت','Low':'کم','OK':'ٹھیک','Recent Stock Adjustments':'اسٹاک میں حالیہ تبدیلیاں','Change':'تبدیلی','Reason':'وجہ',
+'Add Product':'نیا پروڈکٹ','Edit Product':'پروڈکٹ میں ترمیم','Product Name':'پروڈکٹ کا نام','Variant (color / size / ml)':'قسم (رنگ / سائز / ملی لیٹر)','SKU / Code':'کوڈ','Cost Price':'قیمت خرید','Reorder Level':'ری آرڈر لیول','Opening Stock':'شروع کا اسٹاک','Image path (optional)':'تصویر کا پاتھ (اختیاری)','To change stock quantity, use Purchase or Stock Adjustment.':'اسٹاک کی تعداد بدلنے کے لیے خریداری یا اسٹاک میں تبدیلی استعمال کریں۔',
+'For damaged, lost, gifted, or counted-stock corrections. Use minus (−) to reduce.':'خراب، گم شدہ، تحفہ یا گنتی کی درستگی کے لیے۔ کم کرنے کے لیے مائنس (−) لگائیں۔','Quantity (+ / −)':'تعداد (+ / −)','Damaged':'خراب','Lost / Missing':'گم شدہ','Gift / Sample':'تحفہ / سیمپل','Stock count correction':'گنتی کی درستگی','Customer return':'کسٹمر کی واپسی','Opening stock':'شروع کا اسٹاک',
+'Customer list and outstanding balances (Udhaar / Lena)':'کسٹمرز کی فہرست اور ادھار (لینا)','Supplier list and amounts you owe (Dena)':'سپلائرز کی فہرست اور واجب الادا رقم (دینا)','Total receivable:':'کل لینا:','Total payable:':'کل دینا:','Name':'نام','Phone':'فون','City':'شہر','Total Purchases':'کل خریداری','Total Bought':'کل خریدا','Balance':'بقایا','Ledger':'کھاتہ','Receive':'وصول کریں','Pay':'ادا کریں','Remind':'یاد دہانی','None yet.':'ابھی کوئی نہیں۔',
+'Add Customer':'نیا کسٹمر','Edit Customer':'کسٹمر میں ترمیم','Add Supplier':'نیا سپلائر','Edit Supplier':'سپلائر میں ترمیم','Phone / WhatsApp':'فون / واٹس ایپ','Note':'نوٹ','Details':'تفصیل','Bill':'بل','No transactions.':'کوئی لین دین نہیں۔','Walk-in Customer':'عام کسٹمر (واک اِن)',
+'Rent, salaries, courier, ads, packing and other running costs':'کرایہ، تنخواہیں، کورئیر، اشتہارات، پیکنگ اور دیگر اخراجات','Month':'مہینہ','Category':'قسم','No expenses this month.':'اس مہینے کوئی خرچ نہیں۔','Add Expense':'خرچ درج کریں','Paid From':'کہاں سے ادا کیا',
+'Rent':'کرایہ','Salary':'تنخواہ','Delivery / Courier':'ڈیلیوری / کورئیر','Advertising (FB/IG)':'اشتہارات (FB/IG)','Packing Material':'پیکنگ کا سامان','Utility Bills':'بجلی گیس کے بل','Mobile / Internet':'موبائل / انٹرنیٹ','Transport':'ٹرانسپورٹ','Other':'دیگر',
+'Cash':'کیش','JazzCash':'جاز کیش','EasyPaisa':'ایزی پیسہ','Bank':'بینک','COD (pending)':'کیش آن ڈیلیوری (باقی)',
+'Profit & Loss, cash/bank balances and cash book':'نفع نقصان، کیش/بینک بیلنس اور کیش بک','Today':'آج','This Month':'یہ مہینہ','This Year':'یہ سال','All Time':'شروع سے اب تک','Profit & Loss':'نفع نقصان','Delivery charges collected':'وصول شدہ ڈیلیوری چارجز','Less: Cost of goods sold':'منفی: بکے ہوئے مال کی لاگت','Gross Profit':'مجموعی منافع','Total expenses':'کل اخراجات','Net Profit':'خالص منافع',
+'Balances (today)':'بیلنس (آج)','Total Cash & Accounts':'کل کیش اور اکاؤنٹس','Stock value (at cost)':'اسٹاک کی مالیت (لاگت پر)','Receivable from customers':'کسٹمرز سے لینا','Payable to suppliers':'سپلائرز کو دینا','Business Net Worth':'کاروبار کی کل مالیت','Set opening balances in Settings.':'شروع کا بیلنس سیٹنگز میں درج کریں۔','Cash Book':'کیش بک','Export CSV':'CSV ڈاؤن لوڈ','In:':'آمد:','Out:':'خرچ:','Net:':'خالص:','In':'آمد','Out':'خرچ','No entries in this period.':'اس عرصے میں کوئی اندراج نہیں۔',
+'Business details, opening balances and data backup':'کاروبار کی تفصیل، شروع کا بیلنس اور ڈیٹا بیک اپ','Business Details (shown on invoice)':'کاروبار کی تفصیل (انوائس پر نظر آئے گی)','Business Name':'کاروبار کا نام','Address':'پتہ','Invoice Footer':'انوائس کے نیچے کا پیغام','Opening Balances':'شروع کا بیلنس','Save Settings':'سیٹنگز محفوظ کریں','Backup & Restore':'بیک اپ اور ریسٹور',
+'Your data is saved in this browser on this device. Download a backup regularly (e.g. weekly) and keep it in Google Drive or WhatsApp.':'آپ کا ڈیٹا اسی ڈیوائس کے براؤزر میں محفوظ ہے۔ باقاعدگی سے (مثلاً ہر ہفتے) بیک اپ ڈاؤن لوڈ کریں اور Google Drive یا WhatsApp پر رکھیں۔','⬇ Download Backup':'⬇ بیک اپ ڈاؤن لوڈ کریں','⬆ Restore Backup':'⬆ بیک اپ واپس لائیں','Reset All Data':'تمام ڈیٹا ختم کریں',
+'Search invoice / customer':'انوائس / کسٹمر تلاش کریں','Search product / SKU':'پروڈکٹ / کوڈ تلاش کریں','e.g. Premium Kufi / Oud Attar':'مثلاً پریمیم ٹوپی / عود عطر',
+'Add at least one product.':'کم از کم ایک پروڈکٹ شامل کریں۔','Add a supplier first?':'پہلے سپلائر شامل کریں؟','Are you absolutely sure?':'کیا آپ بالکل یقین سے کہہ رہے ہیں؟','Backup restored':'بیک اپ واپس آ گیا','Customer name':'کسٹمر کا نام','Data reset':'ڈیٹا ختم کر دیا گیا','Delete expense?':'یہ خرچ مٹا دیں؟','Delete payment?':'یہ ادائیگی مٹا دیں؟','Delete this product?':'یہ پروڈکٹ مٹا دیں؟','Enter amount':'رقم درج کریں','Enter name':'نام درج کریں','Enter product name':'پروڈکٹ کا نام درج کریں','Expense saved':'خرچ محفوظ ہو گیا','Invalid backup file':'غلط بیک اپ فائل','No phone saved — choose the contact in WhatsApp':'فون نمبر محفوظ نہیں — واٹس ایپ میں کانٹیکٹ چنیں','Payment recorded':'ادائیگی درج ہو گئی','Phone (optional)':'فون (اختیاری)','Please add a phone number for this customer first.':'پہلے اس کسٹمر کا فون نمبر شامل کریں۔','Product saved':'پروڈکٹ محفوظ ہو گیا','Purchase deleted':'خریداری مٹا دی گئی','Purchase saved — stock updated':'خریداری محفوظ — اسٹاک اپڈیٹ ہو گیا','Replace current data with this backup?':'موجودہ ڈیٹا کی جگہ یہ بیک اپ لگا دیں؟','Sale deleted':'سیل مٹا دی گئی','Sale saved':'سیل محفوظ ہو گئی','Saved':'محفوظ ہو گیا','Select product and quantity':'پروڈکٹ اور تعداد منتخب کریں','Settings saved':'سیٹنگز محفوظ ہو گئیں','Stock adjusted':'اسٹاک تبدیل ہو گیا','This product has sales/purchase history and cannot be deleted. Set its stock to 0 instead.':'اس پروڈکٹ کی سیل/خریداری کا ریکارڈ موجود ہے اس لیے اسے مٹایا نہیں جا سکتا۔ اس کی بجائے اسٹاک 0 کر دیں۔','This will ERASE ALL data. Download a backup first. Continue?':'اس سے سارا ڈیٹا ختم ہو جائے گا۔ پہلے بیک اپ ڈاؤن لوڈ کر لیں۔ جاری رکھیں؟'
+};
+const T=x=>UR[x]||x;
+const UR_PAT=[
+ [/^(\d+) orders$/,m=>m[1]+' آرڈرز'],[/^(\d+) units in stock$/,m=>'اسٹاک میں '+m[1]+' عدد'],[/^(\d+) invoices$/,m=>m[1]+' انوائسز'],[/^(\d+) entries$/,m=>m[1]+' اندراجات'],
+ [/^(\d+) purchases · Total (.*)$/,m=>m[1]+' خریداریاں · کل '+m[2]],[/^Total: (.*)$/,m=>'کل: '+m[1]],[/^Due (.*)$/,m=>'بقایا '+m[1]],
+ [/^Sales \(after discount\) — (\d+) orders$/,m=>'سیل (ڈسکاؤنٹ کے بعد) — '+m[1]+' آرڈرز'],[/^Edit Sale (.*)$/,m=>'سیل میں ترمیم '+m[1]],
+ [/^Receive Payment from (.*)$/,m=>m[1]+' سے رقم وصول کریں'],[/^Pay to (.*)$/,m=>m[1]+' کو ادائیگی'],[/^Outstanding: (.*)$/,m=>'بقایا: '+m[1]],[/^Ledger — (.*)$/,m=>'کھاتہ — '+m[1]],
+ [/^Sale ((?:INV)-\d+)$/,m=>'سیل '+m[1]],[/^Purchase (PUR-\d+)$/,m=>'خریداری '+m[1]],[/^Paid on (\S+) \((.*)\)$/,m=>m[1]+' پر ادائیگی ('+T(m[2])+')'],
+ [/^Payment \((.*?)\) ?(.*)$/,m=>'ادائیگی ('+T(m[1])+') '+m[2]],[/^Expense: ([^—]*?)( — .*)?$/,m=>'خرچ: '+T(m[1])+(m[2]||'')],
+ [/^Received from (.*)$/,m=>m[1]+' سے وصول'],[/^Paid to (.*)$/,m=>m[1]+' کو ادا'],[/^(.*) — overview of your business$/,m=>m[1]+' — کاروبار کا خلاصہ'],
+ [/^Delete ((?:INV|PUR)-\d+)\? Stock will be (?:returned|reduced back)\.$/,m=>m[1]+' مٹا دیں؟ اسٹاک واپس ٹھیک ہو جائے گا۔'],
+ [/^([\s\S]*): only (-?\d+) in stock\. Continue anyway \(stock will go negative\)\?$/,m=>m[1]+': اسٹاک میں صرف '+m[2]+' ہیں۔ پھر بھی جاری رکھیں؟ (اسٹاک منفی ہو جائے گا)'],
+];
+function trStr(t){if(LANG!=='ur')return t;if(UR[t])return UR[t];for(const[re,fn]of UR_PAT){const m=t.match(re);if(m)return fn(m)}return t}
+function tr(root){
+  if(LANG!=='ur'||!root)return;
+  if(root.nodeType===3){const p=root.parentNode;if(p&&p.closest&&!p.closest('[data-notr]'))trText(root);return}
+  if(root.nodeType!==1||root.closest('[data-notr]'))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&n.hasAttribute('data-notr')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n=root;do{if(n.nodeType===3)trText(n);else if(n.placeholder)n.placeholder=trStr(n.placeholder)}while(n=w.nextNode());
+}
+function trText(n){const raw=n.nodeValue,t=raw.replace(/&nbsp;|\u00a0/g,' ').trim();if(!t)return;const u=trStr(t);if(u!==t)n.nodeValue=raw.replace(raw.trim(),u)}
+if(LANG==='ur'){
+  document.documentElement.lang='ur';document.documentElement.dir='rtl';
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(tr))).observe(document.body,{childList:true,subtree:true});
+  const A=window.alert.bind(window),C=window.confirm.bind(window),P=window.prompt.bind(window);
+  window.alert=m=>A(trStr(m));window.confirm=m=>C(trStr(m));window.prompt=(m,d)=>P(trStr(m),d);
+}
+$('langBtn').textContent=LANG==='ur'?'English':'اردو میں دیکھیں';
+tr(document.body);
 
 route();
 </script>
