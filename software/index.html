@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <title>MR Islamic Store — Business Manager</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2f6b">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MR Store">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
   --bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1e;--line:#2a2a2e;
@@ -77,6 +85,8 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .menu-btn{display:none}
+.brandlogo{max-width:100%;max-height:90px;object-fit:contain;margin-bottom:10px;border-radius:8px}
+.toplogo{height:32px;max-width:90px;object-fit:contain;border-radius:4px}
 .themes{display:flex;gap:14px;flex-wrap:wrap}
 .theme{cursor:pointer;text-align:center;width:150px;padding:8px;border:2px solid var(--line);border-radius:12px}
 .theme.sel{border-color:var(--gold)}
@@ -102,6 +112,50 @@ html[dir=rtl] .card .v{text-align:right}
   main{padding:16px}
   .grid3,.grid4{grid-template-columns:1fr 1fr}
 }
+
+.topbar{display:none}
+.scrim{display:none}
+.fab{display:none}
+@media (max-width:860px){
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:var(--side);color:var(--sideacc);margin:-16px -16px 16px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  .topbar b{letter-spacing:1px;font-size:15px}
+  .topbar .menu-btn{background:transparent;border-color:var(--sideacc);color:var(--sideacc);font-size:18px;padding:4px 12px;margin:0}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35}
+  aside{padding-top:max(18px,env(safe-area-inset-top))}
+  .fab{display:block;position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:18px;z-index:30;border-radius:30px;padding:14px 20px;font-size:15px;font-weight:700;background:var(--gold);color:var(--onacc);border:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  html[dir=rtl] .fab{right:auto;left:18px}
+  .toast{bottom:84px}
+  .panel{overflow-x:auto}
+  #linesBox{overflow-x:auto}
+  .modal .foot{flex-wrap:wrap}
+}
+@media (max-width:600px){
+  body{font-size:14px}
+  main{padding:16px 12px 90px}
+  .topbar{margin:-16px -12px 14px}
+  h1{font-size:19px}
+  .sub{margin-bottom:14px}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:12px}
+  .card .v{font-size:18px}
+  .card .k{font-size:11px}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr;gap:0}
+  .panel{padding:12px}
+  th,td{padding:7px 6px}
+  .totals{width:100%}
+  .search{max-width:none;flex:1}
+  .modal-bg{padding:8px 6px}
+  .modal{padding:14px;border-radius:12px}
+  .modal .foot button{flex:1}
+  input,select,textarea{font-size:16px}
+  .themes .theme{width:calc(50% - 7px)}
+  .lines tr:first-child{display:none}
+  .lines tr{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
+  .lines td{border:none;padding:0}
+  .lines td:first-child{grid-column:1/-1}
+  .lines td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted);margin-bottom:3px;text-align:start}
+  .lines td.n{padding-bottom:8px}
+}
 /* Print invoice */
 #print{display:none}
 @media print{
@@ -116,14 +170,16 @@ html[dir=rtl] .card .v{text-align:right}
 <body>
 <div class="app">
   <aside id="side">
-    <div class="brand"><b id="brandName">MR ISLAMIC STORE</b><small>BUSINESS MANAGER</small><button class="sm langbtn" id="langBtn" data-notr onclick="toggleLang()"></button></div>
+    <div class="brand"><img id="brandLogo" class="brandlogo" alt="" style="display:none"><b id="brandName">MR ISLAMIC STORE</b><small>BUSINESS MANAGER</small><button class="sm langbtn" id="langBtn" data-notr onclick="toggleLang()"></button><button class="sm langbtn" id="installBtn" style="display:none" onclick="installApp()">📲 Install App</button></div>
     <nav id="nav" data-notr></nav>
   </aside>
   <main>
-    <button class="menu-btn" onclick="document.getElementById('side').classList.toggle('open')">☰ Menu</button>
+    <div class="topbar"><button class="menu-btn" onclick="toggleSide()">☰</button><img id="topLogo" class="toplogo" alt="" style="display:none"><b id="topName">MR ISLAMIC STORE</b></div>
     <div id="view"></div>
   </main>
 </div>
+<div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
+<button class="fab" onclick="saleForm()">+ Sale</button>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 <div id="print" data-notr></div>
@@ -140,17 +196,19 @@ const EXP_CATS=['Rent','Salary','Delivery / Courier','Advertising (FB/IG)','Pack
 function seed(){
   const P=(name,variant,img)=>({id:uid(),name,variant,sku:'',cost:0,price:0,stock:0,reorder:5,img});
   const products=[];
-  ['Black','Blue','GRAY','beige brown','white'].forEach(c=>products.push(P('Bin Khattab Kufi',cap(c),'../BIN KHATTAB '+c+'.jpg')));
-  [['Beige Brown','Premium Beige Brown'],['Black','Premium Black'],['Blue','Premium Blue'],['Gray','Premium GRAY'],['White','Premium WHITE']].forEach(([c,f])=>products.push(P('Premium Kufi',c,'../'+f+'.jpg')));
-  [['Beige Brown','Beig Brown'],['Black','Black'],['Brown','Brown'],['Gray','GRAY'],['White','White'],['Blue','blue']].forEach(([c,f])=>products.push(P('Abu Bakr Kufi',c,'../abu bakr koofi '+f+'.jpg')));
+  ['Black','Blue','GRAY','beige brown','white'].forEach(c=>products.push(P('Bin Khattab Kufi',cap(c),thumb('BIN KHATTAB '+c))));
+  [['Beige Brown','Premium Beige Brown'],['Black','Premium Black'],['Blue','Premium Blue'],['Gray','Premium GRAY'],['White','Premium WHITE']].forEach(([c,f])=>products.push(P('Premium Kufi',c,thumb(f))));
+  [['Beige Brown','Beig Brown'],['Black','Black'],['Brown','Brown'],['Gray','GRAY'],['White','White'],['Blue','blue']].forEach(([c,f])=>products.push(P('Abu Bakr Kufi',c,thumb('abu bakr koofi '+f))));
   products.forEach((p,i)=>p.sku='KC-'+String(i+1).padStart(3,'0'));
   return {settings:{name:'MR ISLAMIC STORE',phone:'',address:'Gujrat, Punjab, Pakistan',opening:{Cash:0,JazzCash:0,EasyPaisa:0,Bank:0},footer:'Thank you for shopping with us! JazakAllah Khair.'},
     products,customers:[{id:'walkin',name:'Walk-in Customer',phone:'',city:''}],suppliers:[],sales:[],purchases:[],expenses:[],payments:[],adjust:[],counters:{sale:0,purchase:0}};
 }
+const thumb=f=>'img/'+f.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
 function cap(s){return s.split(' ').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ')}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S=seed();
+S.products.forEach(p=>{if(p.img&&/^\.\.\/[^/]+\.jpg$/i.test(p.img))p.img=thumb(p.img.slice(3,-4))});
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 save();
 
@@ -215,9 +273,18 @@ const THEMES={
 };
 function applyTheme(){const t=THEMES[S.settings.theme]||THEMES.blue,r=document.documentElement.style;
   ['bg','panel','panel2','line','side','input','text','muted','gold','gold2','green','red','sidetext','sideacc','sidemuted','sidehover','onacc','accsoft'].forEach(k=>r.removeProperty('--'+k));
-  Object.entries(t.v).forEach(([k,v])=>r.setProperty('--'+k,v));}
+  Object.entries(t.v).forEach(([k,v])=>r.setProperty('--'+k,v));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.v.side||'#09090a';}
 function setTheme(k){S.settings.theme=k;save();applyTheme();route();toast('Theme changed')}
 applyTheme();
+
+/* ============ MOBILE APP ============ */
+function toggleSide(force){const o=force===undefined?!$('side').classList.contains('open'):force;$('side').classList.toggle('open',o);$('scrim').classList.toggle('open',o)}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').style.display='block'});
+window.addEventListener('appinstalled',()=>{$('installBtn').style.display='none';toast('App installed')});
+function installApp(){if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;$('installBtn').style.display='none'})}}
 
 /* ============ ROUTER ============ */
 const ROUTES=[
@@ -235,7 +302,7 @@ function route(){
   const r=(location.hash.slice(1)||'dashboard');
   $('nav').innerHTML=ROUTES.map(([k,en,ur])=>`<a href="#${k}" class="${k===r?'active':''}">${LANG==='ur'?`<span>${UR_NAV[k]||ur}</span>`:`<span>${en}</span><span class="ur">${ur}</span>`}</a>`).join('');
   $('brandName').textContent=S.settings.name||'MR ISLAMIC STORE';
-  $('side').classList.remove('open');
+  toggleSide(false);$('topName').textContent=S.settings.name||'MR ISLAMIC STORE';showLogo();
   (VIEWS[r]||VIEWS.dashboard)();
 }
 window.addEventListener('hashchange',route);
@@ -309,9 +376,9 @@ function linesHtml(kind){
   return `<table class="lines"><tr><th style="width:46%">Product</th><th class="n">Qty</th><th class="n">${kind==='sale'?'Price':'Cost'}</th><th class="n">Amount</th><th></th></tr>
   ${draft.items.map((it,ix)=>`<tr>
     <td><select onchange="lineSet(${ix},'pid',this.value,'${kind}')">${productOpts(it.pid)}</select></td>
-    <td><input type="number" min="1" value="${it.qty}" oninput="lineSet(${ix},'qty',this.value,'${kind}')" style="text-align:right"></td>
-    <td><input type="number" min="0" value="${kind==='sale'?it.price:it.cost}" oninput="lineSet(${ix},'${kind==='sale'?'price':'cost'}',this.value,'${kind}')" style="text-align:right"></td>
-    <td class="n" id="amt${ix}">${rs(it.qty*(kind==='sale'?it.price:it.cost))}</td>
+    <td data-l="${LANG==='ur'?'تعداد':'Qty'}"><input type="number" min="1" value="${it.qty}" oninput="lineSet(${ix},'qty',this.value,'${kind}')" style="text-align:right"></td>
+    <td data-l="${LANG==='ur'?(kind==='sale'?'قیمت':'لاگت'):(kind==='sale'?'Price':'Cost')}"><input type="number" min="0" value="${kind==='sale'?it.price:it.cost}" oninput="lineSet(${ix},'${kind==='sale'?'price':'cost'}',this.value,'${kind}')" style="text-align:right"></td>
+    <td class="n" data-l="${LANG==='ur'?'رقم':'Amount'}" id="amt${ix}">${rs(it.qty*(kind==='sale'?it.price:it.cost))}</td>
     <td><button class="sm danger" onclick="draft.items.splice(${ix},1);redrawLines('${kind}')">✕</button></td></tr>`).join('')}
   </table><button class="sm" style="margin-top:8px" onclick="draft.items.push({pid:'',qty:1,price:0,cost:0});redrawLines('${kind}')">+ Add item</button>`;
 }
@@ -406,7 +473,7 @@ function whatsappReminder(id){
 function printSale(id){
   const s=byId(S.sales,id),c=byId(S.customers,s.customerId),st=S.settings,tot=saleTotal(s);
   $('print').innerHTML=`<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px">
-    <div style="font-size:22px;font-weight:700;letter-spacing:2px">${esc(st.name)}</div><div>${esc(st.address)}${st.phone?' | '+esc(st.phone):''}</div></div>
+    ${st.logo?`<img src="${st.logo}" style="max-height:80px;max-width:220px;margin-bottom:6px">`:''}<div style="font-size:22px;font-weight:700;letter-spacing:2px">${esc(st.name)}</div><div>${esc(st.address)}${st.phone?' | '+esc(st.phone):''}</div></div>
   <div style="display:flex;justify-content:space-between;margin-bottom:12px"><div><b>Bill To:</b> ${esc(c?c.name:'')}<br>${esc(c?.phone||'')} ${esc(c?.city||'')}</div>
   <div style="text-align:right"><b>Invoice:</b> ${esc(s.no)}<br><b>Date:</b> ${s.date}<br><b>Payment:</b> ${esc(s.method)}</div></div>
   <table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:6px">#</th><th style="text-align:left;padding:6px">Item</th><th style="text-align:right;padding:6px">Qty</th><th style="text-align:right;padding:6px">Price</th><th style="text-align:right;padding:6px">Amount</th></tr>
@@ -492,9 +559,14 @@ function productForm(id){
   <div class="field"><label>Sale Price</label><input type="number" id="pP" value="${p.price}"></div>
   <div class="field"><label>Reorder Level</label><input type="number" id="pR" value="${p.reorder}"></div></div>
   <div class="grid2">${id?'':`<div class="field"><label>Opening Stock</label><input type="number" id="pQ" value="0"></div>`}
-  <div class="field"><label>Image path (optional)</label><input id="pI" value="${esc(p.img)}" placeholder="../Premium Black.jpg"></div></div>
+  <div class="field"><label>Photo (optional)</label><div class="row" style="flex-wrap:nowrap"><img id="pImgPrev" class="thumb" src="${esc(p.img)}" style="${p.img?'':'visibility:hidden'}"><label class="btn" style="margin:0;color:var(--text);font-size:13px;cursor:pointer;white-space:nowrap">📷 Choose Photo<input type="file" accept="image/*" style="display:none" onchange="pickPhoto(this.files[0])"></label><input type="hidden" id="pI" value="${esc(p.img)}"></div></div></div>
   ${id?'<div class="muted">To change stock quantity, use Purchase or Stock Adjustment.</div>':''}
   <div class="foot"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveProduct('${id||''}')">Save</button></div>`);
+}
+function pickPhoto(file){
+  if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.8);$('pI').value=d;const pv=$('pImgPrev');pv.src=d;pv.style.visibility='visible'};im.src=r.result};r.readAsDataURL(file);
 }
 function saveProduct(id){
   const name=$('pN').value.trim();if(!name)return alert('Enter product name');
@@ -644,18 +716,31 @@ VIEWS.settings=()=>{
   $('view').innerHTML=`<h1>Settings & Backup <span class="muted hur" style="font-size:15px">سیٹنگز</span></h1><div class="sub">Business details, opening balances and data backup</div>
   <div class="panel"><h3>Business Details (shown on invoice)</h3>
    <div class="grid3"><div class="field"><label>Business Name</label><input id="sN" value="${esc(st.name)}"></div><div class="field"><label>Phone / WhatsApp</label><input id="sP" value="${esc(st.phone)}"></div><div class="field"><label>Address</label><input id="sA" value="${esc(st.address)}"></div></div>
+   <div class="field"><label>Logo</label><div class="row" style="flex-wrap:nowrap"><img id="logoPrev" src="${st.logo||''}" style="height:56px;max-width:140px;object-fit:contain;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff;${st.logo?'':'display:none'}">
+    <label class="btn" style="margin:0;color:var(--text);font-size:13px;cursor:pointer;white-space:nowrap">🖼 Upload Logo<input type="file" accept="image/*" style="display:none" onchange="pickLogo(this.files[0])"></label>
+    ${st.logo?`<button class="sm danger" onclick="S.settings.logo='';save();route()">Remove</button>`:''}</div></div>
    <div class="field"><label>Invoice Footer</label><input id="sF" value="${esc(st.footer)}"></div>
    <h3 style="margin-top:14px">Opening Balances</h3>
    <div class="grid4">${Object.keys(st.opening).map(m=>`<div class="field"><label>${m}</label><input type="number" data-open="${m}" value="${st.opening[m]}"></div>`).join('')}</div>
    <button class="primary" onclick="saveSettings()">Save Settings</button></div>
   <div class="panel"><h3>Colour Theme</h3><div class="themes">${Object.entries(THEMES).map(([k,t])=>{const v={...{bg:'#0b0b0c',panel:'#141416',gold:'#c9a74a',text:'#ece9e1'},...t.v};
    return `<div class="theme ${(S.settings.theme||'blue')===k?'sel':''}" onclick="setTheme('${k}')"><div class="sw" style="background:${v.bg}"><i style="background:${v.side||v.panel}"></i><i style="background:${v.gold}"></i><b style="color:${v.text}">Aa</b></div><div>${LANG==='ur'?t.ur:t.name}</div></div>`}).join('')}</div></div>
+  <div class="panel"><h3>Install on Mobile</h3>
+   <p><b>Android (Chrome):</b> Open the app link → tap the ⋮ menu → <b>Install app</b> / <b>Add to Home screen</b>.</p>
+   <p><b>iPhone (Safari):</b> Open the app link → tap the Share button → <b>Add to Home Screen</b>.</p>
+   <p class="muted">Each phone/computer keeps its own data. Use Download Backup on one device and Restore Backup on another to move data.</p></div>
   <div class="panel"><h3>Backup & Restore</h3>
    <p class="muted">Your data is saved in this browser on this device. Download a backup regularly (e.g. weekly) and keep it in Google Drive or WhatsApp.</p>
    <div class="row"><button class="primary" onclick="download('mr-store-backup-'+today()+'.json',JSON.stringify(S),'application/json')">⬇ Download Backup</button>
    <label class="btn" style="display:inline-block;color:var(--text);font-size:13px;margin:0;cursor:pointer">⬆ Restore Backup<input type="file" accept=".json" style="display:none" onchange="restore(this.files[0])"></label>
    <button class="danger" onclick="if(confirm('This will ERASE ALL data. Download a backup first. Continue?')&&confirm('Are you absolutely sure?')){S=seed();save();route();toast('Data reset')}">Reset All Data</button></div></div>`;
 };
+function pickLogo(file){
+  if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.settings.logo=c.toDataURL('image/png');save();route();toast('Logo saved')};im.src=r.result};r.readAsDataURL(file);
+}
+function showLogo(){const l=S.settings.logo;[['brandLogo'],['topLogo']].forEach(([id])=>{const e=$(id);if(!e)return;if(l){e.src=l;e.style.display='block'}else e.style.display='none'})}
 function saveSettings(){
   const st=S.settings;st.name=$('sN').value;st.phone=$('sP').value;st.address=$('sA').value;st.footer=$('sF').value;
   document.querySelectorAll('[data-open]').forEach(i=>st.opening[i.dataset.open]=num(i.value));save();toast('Settings saved');route();
@@ -681,7 +766,7 @@ const UR={
 'Cancel':'منسوخ','Save':'محفوظ کریں','Save & Print':'محفوظ اور پرنٹ','Save & WhatsApp':'محفوظ اور واٹس ایپ','Close':'بند کریں',
 'Record stock bought from suppliers — stock & average cost update automatically':'سپلائرز سے خریدا گیا مال درج کریں — اسٹاک اور اوسط لاگت خود اپڈیٹ ہوں گے','No purchases recorded.':'کوئی خریداری درج نہیں۔','Bill #':'بل نمبر','Supplier':'سپلائر','Units':'تعداد','New Purchase':'نئی خریداری','Supplier Bill #':'سپلائر بل نمبر','Freight / Other Charges':'کرایہ / دیگر اخراجات','Amount Paid (empty = full)':'ادا شدہ رقم (خالی = پوری)','Save Purchase':'خریداری محفوظ کریں',
 'Products, stock levels and pricing':'پروڈکٹس، اسٹاک اور قیمتیں','Stock Adjustment':'اسٹاک میں تبدیلی','SKU':'کوڈ','Sale Price':'قیمت فروخت','Margin':'منافع %','Stock':'اسٹاک','Stock Value':'اسٹاک مالیت','Low':'کم','OK':'ٹھیک','Recent Stock Adjustments':'اسٹاک میں حالیہ تبدیلیاں','Change':'تبدیلی','Reason':'وجہ',
-'Add Product':'نیا پروڈکٹ','Edit Product':'پروڈکٹ میں ترمیم','Product Name':'پروڈکٹ کا نام','Variant (color / size / ml)':'قسم (رنگ / سائز / ملی لیٹر)','SKU / Code':'کوڈ','Cost Price':'قیمت خرید','Reorder Level':'ری آرڈر لیول','Opening Stock':'شروع کا اسٹاک','Image path (optional)':'تصویر کا پاتھ (اختیاری)','To change stock quantity, use Purchase or Stock Adjustment.':'اسٹاک کی تعداد بدلنے کے لیے خریداری یا اسٹاک میں تبدیلی استعمال کریں۔',
+'Add Product':'نیا پروڈکٹ','Edit Product':'پروڈکٹ میں ترمیم','Product Name':'پروڈکٹ کا نام','Variant (color / size / ml)':'قسم (رنگ / سائز / ملی لیٹر)','SKU / Code':'کوڈ','Cost Price':'قیمت خرید','Reorder Level':'ری آرڈر لیول','Opening Stock':'شروع کا اسٹاک','Photo (optional)':'تصویر (اختیاری)','📷 Choose Photo':'📷 تصویر منتخب کریں','📲 Install App':'📲 ایپ انسٹال کریں','+ Sale':'+ سیل','App installed':'ایپ انسٹال ہو گئی','To change stock quantity, use Purchase or Stock Adjustment.':'اسٹاک کی تعداد بدلنے کے لیے خریداری یا اسٹاک میں تبدیلی استعمال کریں۔',
 'For damaged, lost, gifted, or counted-stock corrections. Use minus (−) to reduce.':'خراب، گم شدہ، تحفہ یا گنتی کی درستگی کے لیے۔ کم کرنے کے لیے مائنس (−) لگائیں۔','Quantity (+ / −)':'تعداد (+ / −)','Damaged':'خراب','Lost / Missing':'گم شدہ','Gift / Sample':'تحفہ / سیمپل','Stock count correction':'گنتی کی درستگی','Customer return':'کسٹمر کی واپسی','Opening stock':'شروع کا اسٹاک',
 'Customer list and outstanding balances (Udhaar / Lena)':'کسٹمرز کی فہرست اور ادھار (لینا)','Supplier list and amounts you owe (Dena)':'سپلائرز کی فہرست اور واجب الادا رقم (دینا)','Total receivable:':'کل لینا:','Total payable:':'کل دینا:','Name':'نام','Phone':'فون','City':'شہر','Total Purchases':'کل خریداری','Total Bought':'کل خریدا','Balance':'بقایا','Ledger':'کھاتہ','Receive':'وصول کریں','Pay':'ادا کریں','Remind':'یاد دہانی','None yet.':'ابھی کوئی نہیں۔',
 'Add Customer':'نیا کسٹمر','Edit Customer':'کسٹمر میں ترمیم','Add Supplier':'نیا سپلائر','Edit Supplier':'سپلائر میں ترمیم','Phone / WhatsApp':'فون / واٹس ایپ','Note':'نوٹ','Details':'تفصیل','Bill':'بل','No transactions.':'کوئی لین دین نہیں۔','Walk-in Customer':'عام کسٹمر (واک اِن)',
@@ -690,7 +775,7 @@ const UR={
 'Cash':'کیش','JazzCash':'جاز کیش','EasyPaisa':'ایزی پیسہ','Bank':'بینک','COD (pending)':'کیش آن ڈیلیوری (باقی)',
 'Profit & Loss, cash/bank balances and cash book':'نفع نقصان، کیش/بینک بیلنس اور کیش بک','Today':'آج','This Month':'یہ مہینہ','This Year':'یہ سال','All Time':'شروع سے اب تک','Profit & Loss':'نفع نقصان','Delivery charges collected':'وصول شدہ ڈیلیوری چارجز','Less: Cost of goods sold':'منفی: بکے ہوئے مال کی لاگت','Gross Profit':'مجموعی منافع','Total expenses':'کل اخراجات','Net Profit':'خالص منافع',
 'Balances (today)':'بیلنس (آج)','Total Cash & Accounts':'کل کیش اور اکاؤنٹس','Stock value (at cost)':'اسٹاک کی مالیت (لاگت پر)','Receivable from customers':'کسٹمرز سے لینا','Payable to suppliers':'سپلائرز کو دینا','Business Net Worth':'کاروبار کی کل مالیت','Set opening balances in Settings.':'شروع کا بیلنس سیٹنگز میں درج کریں۔','Cash Book':'کیش بک','Export CSV':'CSV ڈاؤن لوڈ','In:':'آمد:','Out:':'خرچ:','Net:':'خالص:','In':'آمد','Out':'خرچ','No entries in this period.':'اس عرصے میں کوئی اندراج نہیں۔',
-'Business details, opening balances and data backup':'کاروبار کی تفصیل، شروع کا بیلنس اور ڈیٹا بیک اپ','Business Details (shown on invoice)':'کاروبار کی تفصیل (انوائس پر نظر آئے گی)','Business Name':'کاروبار کا نام','Address':'پتہ','Invoice Footer':'انوائس کے نیچے کا پیغام','Opening Balances':'شروع کا بیلنس','Save Settings':'سیٹنگز محفوظ کریں','Colour Theme':'رنگوں کا انداز','Theme changed':'رنگ تبدیل ہو گیا','Backup & Restore':'بیک اپ اور ریسٹور',
+'Business details, opening balances and data backup':'کاروبار کی تفصیل، شروع کا بیلنس اور ڈیٹا بیک اپ','Business Details (shown on invoice)':'کاروبار کی تفصیل (انوائس پر نظر آئے گی)','Business Name':'کاروبار کا نام','Address':'پتہ','Invoice Footer':'انوائس کے نیچے کا پیغام','Opening Balances':'شروع کا بیلنس','Save Settings':'سیٹنگز محفوظ کریں','Logo':'لوگو','🖼 Upload Logo':'🖼 لوگو اپلوڈ کریں','Remove':'ہٹائیں','Logo saved':'لوگو محفوظ ہو گیا','Install on Mobile':'موبائل پر انسٹال کریں','Android (Chrome):':'اینڈرائیڈ (Chrome):','iPhone (Safari):':'آئی فون (Safari):','Open the app link → tap the ⋮ menu →':'ایپ کا لنک کھولیں ← ⋮ مینو دبائیں ←','Install app':'Install app','/':'/','Add to Home screen':'Add to Home screen','Open the app link → tap the Share button →':'ایپ کا لنک کھولیں ← Share بٹن دبائیں ←','Add to Home Screen':'Add to Home Screen','Each phone/computer keeps its own data. Use Download Backup on one device and Restore Backup on another to move data.':'ہر فون/کمپیوٹر کا ڈیٹا الگ رہتا ہے۔ ڈیٹا منتقل کرنے کے لیے ایک ڈیوائس پر بیک اپ ڈاؤن لوڈ کریں اور دوسری پر بیک اپ واپس لائیں۔','Colour Theme':'رنگوں کا انداز','Theme changed':'رنگ تبدیل ہو گیا','Backup & Restore':'بیک اپ اور ریسٹور',
 'Your data is saved in this browser on this device. Download a backup regularly (e.g. weekly) and keep it in Google Drive or WhatsApp.':'آپ کا ڈیٹا اسی ڈیوائس کے براؤزر میں محفوظ ہے۔ باقاعدگی سے (مثلاً ہر ہفتے) بیک اپ ڈاؤن لوڈ کریں اور Google Drive یا WhatsApp پر رکھیں۔','⬇ Download Backup':'⬇ بیک اپ ڈاؤن لوڈ کریں','⬆ Restore Backup':'⬆ بیک اپ واپس لائیں','Reset All Data':'تمام ڈیٹا ختم کریں',
 'Search invoice / customer':'انوائس / کسٹمر تلاش کریں','Search product / SKU':'پروڈکٹ / کوڈ تلاش کریں','e.g. Premium Kufi / Oud Attar':'مثلاً پریمیم ٹوپی / عود عطر',
 'Add at least one product.':'کم از کم ایک پروڈکٹ شامل کریں۔','Add a supplier first?':'پہلے سپلائر شامل کریں؟','Are you absolutely sure?':'کیا آپ بالکل یقین سے کہہ رہے ہیں؟','Backup restored':'بیک اپ واپس آ گیا','Customer name':'کسٹمر کا نام','Data reset':'ڈیٹا ختم کر دیا گیا','Delete expense?':'یہ خرچ مٹا دیں؟','Delete payment?':'یہ ادائیگی مٹا دیں؟','Delete this product?':'یہ پروڈکٹ مٹا دیں؟','Enter amount':'رقم درج کریں','Enter name':'نام درج کریں','Enter product name':'پروڈکٹ کا نام درج کریں','Expense saved':'خرچ محفوظ ہو گیا','Invalid backup file':'غلط بیک اپ فائل','No phone saved — choose the contact in WhatsApp':'فون نمبر محفوظ نہیں — واٹس ایپ میں کانٹیکٹ چنیں','Payment recorded':'ادائیگی درج ہو گئی','Phone (optional)':'فون (اختیاری)','Please add a phone number for this customer first.':'پہلے اس کسٹمر کا فون نمبر شامل کریں۔','Product saved':'پروڈکٹ محفوظ ہو گیا','Purchase deleted':'خریداری مٹا دی گئی','Purchase saved — stock updated':'خریداری محفوظ — اسٹاک اپڈیٹ ہو گیا','Replace current data with this backup?':'موجودہ ڈیٹا کی جگہ یہ بیک اپ لگا دیں؟','Sale deleted':'سیل مٹا دی گئی','Sale saved':'سیل محفوظ ہو گئی','Saved':'محفوظ ہو گیا','Select product and quantity':'پروڈکٹ اور تعداد منتخب کریں','Settings saved':'سیٹنگز محفوظ ہو گئیں','Stock adjusted':'اسٹاک تبدیل ہو گیا','This product has sales/purchase history and cannot be deleted. Set its stock to 0 instead.':'اس پروڈکٹ کی سیل/خریداری کا ریکارڈ موجود ہے اس لیے اسے مٹایا نہیں جا سکتا۔ اس کی بجائے اسٹاک 0 کر دیں۔','This will ERASE ALL data. Download a backup first. Continue?':'اس سے سارا ڈیٹا ختم ہو جائے گا۔ پہلے بیک اپ ڈاؤن لوڈ کر لیں۔ جاری رکھیں؟'
