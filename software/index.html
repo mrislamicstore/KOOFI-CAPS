@@ -9,13 +9,13 @@
 :root{
   --bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1e;--line:#2a2a2e;
   --gold:#c9a74a;--gold2:#e6c873;--text:#ece9e1;--muted:#9a968c;
-  --green:#5fbf7f;--red:#e06c6c;--blue:#6ea8e0;
+  --green:#5fbf7f;--red:#e06c6c;--blue:#6ea8e0;--side:#09090a;--input:#0f0f11;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
 a{color:var(--gold2)}
 .app{display:flex;min-height:100vh}
-aside{width:230px;background:#09090a;border-inline-end:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+aside{width:230px;background:var(--side);border-inline-end:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
 .brand{padding:6px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .brand b{display:block;color:var(--gold);font-size:17px;letter-spacing:1.5px}
 .brand small{color:var(--muted);font-size:11px;letter-spacing:2px}
@@ -49,7 +49,7 @@ button.danger{color:var(--red)}
 button.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff;font-weight:600}
 button.wa:hover{background:#25a85c;border-color:#25a85c}
 button.sm{padding:4px 9px;font-size:12px}
-input,select,textarea{background:#0f0f11;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%}
+input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -77,6 +77,12 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .menu-btn{display:none}
+.themes{display:flex;gap:14px;flex-wrap:wrap}
+.theme{cursor:pointer;text-align:center;width:150px;padding:8px;border:2px solid var(--line);border-radius:12px}
+.theme.sel{border-color:var(--gold)}
+.theme .sw{height:70px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;border:1px solid rgba(128,128,128,.3)}
+.theme .sw i{width:26px;height:26px;border-radius:50%;display:block;border:1px solid rgba(128,128,128,.4)}
+.theme .sw b{font-size:18px}
 .langbtn{margin-top:10px;width:100%;border-color:rgba(201,167,74,.5);color:var(--gold2)}
 html[lang=ur] body{font-family:"Noto Naskh Arabic","Jameel Noori Nastaleeq","Segoe UI",Tahoma,sans-serif;font-size:15px}
 html[lang=ur] .hur{display:none}
@@ -196,6 +202,20 @@ function pnl(f,t){
 }
 const methodOpts=(sel,noCod)=>METHODS.filter(m=>!(noCod&&m.startsWith('COD'))).map(m=>`<option value="${m}" ${m===sel?'selected':''}>${m}</option>`).join('');
 const productOpts=(sel)=>`<option value="">— select product —</option>`+S.products.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(pName(p))} (stock ${p.stock})</option>`).join('');
+
+/* ============ THEMES ============ */
+const THEMES={
+  gold:{name:'Black & Gold',ur:'کالا اور سنہری',v:{}},
+  emerald:{name:'Emerald & Gold',ur:'زمردی سبز اور سنہری',v:{bg:'#061410',panel:'#0c1f18',panel2:'#12291f',line:'#1f3d30',side:'#04100b',input:'#081a13',muted:'#93a89c'}},
+  navy:{name:'Royal Navy & Gold',ur:'نیلا اور سنہری',v:{bg:'#0a0f1c',panel:'#111a2e',panel2:'#17223a',line:'#26324d',side:'#070b15',input:'#0c1425',muted:'#94a0b8'}},
+  maroon:{name:'Maroon & Gold',ur:'میرون اور سنہری',v:{bg:'#160a0c',panel:'#221013',panel2:'#2c161a',line:'#45252b',side:'#0f0608',input:'#1a0c0f',muted:'#b09a9c'}},
+  ivory:{name:'Ivory & Gold (Light)',ur:'سفید اور سنہری (روشن)',v:{bg:'#f6f2e8',panel:'#ffffff',panel2:'#f3eddf',line:'#e4dbc6',side:'#fbf8f1',input:'#ffffff',text:'#1f1c16',muted:'#7a7262',gold:'#b08d35',gold2:'#8c6c1c',green:'#2e8b57',red:'#c0392b'}},
+};
+function applyTheme(){const t=THEMES[S.settings.theme]||THEMES.gold,r=document.documentElement.style;
+  ['bg','panel','panel2','line','side','input','text','muted','gold','gold2','green','red'].forEach(k=>r.removeProperty('--'+k));
+  Object.entries(t.v).forEach(([k,v])=>r.setProperty('--'+k,v));}
+function setTheme(k){S.settings.theme=k;save();applyTheme();route();toast('Theme changed')}
+applyTheme();
 
 /* ============ ROUTER ============ */
 const ROUTES=[
@@ -626,6 +646,8 @@ VIEWS.settings=()=>{
    <h3 style="margin-top:14px">Opening Balances</h3>
    <div class="grid4">${Object.keys(st.opening).map(m=>`<div class="field"><label>${m}</label><input type="number" data-open="${m}" value="${st.opening[m]}"></div>`).join('')}</div>
    <button class="primary" onclick="saveSettings()">Save Settings</button></div>
+  <div class="panel"><h3>Colour Theme</h3><div class="themes">${Object.entries(THEMES).map(([k,t])=>{const v={...{bg:'#0b0b0c',panel:'#141416',gold:'#c9a74a',text:'#ece9e1'},...t.v};
+   return `<div class="theme ${(S.settings.theme||'gold')===k?'sel':''}" onclick="setTheme('${k}')"><div class="sw" style="background:${v.bg}"><i style="background:${v.panel}"></i><i style="background:${v.gold}"></i><b style="color:${v.text}">Aa</b></div><div>${LANG==='ur'?t.ur:t.name}</div></div>`}).join('')}</div></div>
   <div class="panel"><h3>Backup & Restore</h3>
    <p class="muted">Your data is saved in this browser on this device. Download a backup regularly (e.g. weekly) and keep it in Google Drive or WhatsApp.</p>
    <div class="row"><button class="primary" onclick="download('mr-store-backup-'+today()+'.json',JSON.stringify(S),'application/json')">⬇ Download Backup</button>
@@ -666,7 +688,7 @@ const UR={
 'Cash':'کیش','JazzCash':'جاز کیش','EasyPaisa':'ایزی پیسہ','Bank':'بینک','COD (pending)':'کیش آن ڈیلیوری (باقی)',
 'Profit & Loss, cash/bank balances and cash book':'نفع نقصان، کیش/بینک بیلنس اور کیش بک','Today':'آج','This Month':'یہ مہینہ','This Year':'یہ سال','All Time':'شروع سے اب تک','Profit & Loss':'نفع نقصان','Delivery charges collected':'وصول شدہ ڈیلیوری چارجز','Less: Cost of goods sold':'منفی: بکے ہوئے مال کی لاگت','Gross Profit':'مجموعی منافع','Total expenses':'کل اخراجات','Net Profit':'خالص منافع',
 'Balances (today)':'بیلنس (آج)','Total Cash & Accounts':'کل کیش اور اکاؤنٹس','Stock value (at cost)':'اسٹاک کی مالیت (لاگت پر)','Receivable from customers':'کسٹمرز سے لینا','Payable to suppliers':'سپلائرز کو دینا','Business Net Worth':'کاروبار کی کل مالیت','Set opening balances in Settings.':'شروع کا بیلنس سیٹنگز میں درج کریں۔','Cash Book':'کیش بک','Export CSV':'CSV ڈاؤن لوڈ','In:':'آمد:','Out:':'خرچ:','Net:':'خالص:','In':'آمد','Out':'خرچ','No entries in this period.':'اس عرصے میں کوئی اندراج نہیں۔',
-'Business details, opening balances and data backup':'کاروبار کی تفصیل، شروع کا بیلنس اور ڈیٹا بیک اپ','Business Details (shown on invoice)':'کاروبار کی تفصیل (انوائس پر نظر آئے گی)','Business Name':'کاروبار کا نام','Address':'پتہ','Invoice Footer':'انوائس کے نیچے کا پیغام','Opening Balances':'شروع کا بیلنس','Save Settings':'سیٹنگز محفوظ کریں','Backup & Restore':'بیک اپ اور ریسٹور',
+'Business details, opening balances and data backup':'کاروبار کی تفصیل، شروع کا بیلنس اور ڈیٹا بیک اپ','Business Details (shown on invoice)':'کاروبار کی تفصیل (انوائس پر نظر آئے گی)','Business Name':'کاروبار کا نام','Address':'پتہ','Invoice Footer':'انوائس کے نیچے کا پیغام','Opening Balances':'شروع کا بیلنس','Save Settings':'سیٹنگز محفوظ کریں','Colour Theme':'رنگوں کا انداز','Theme changed':'رنگ تبدیل ہو گیا','Backup & Restore':'بیک اپ اور ریسٹور',
 'Your data is saved in this browser on this device. Download a backup regularly (e.g. weekly) and keep it in Google Drive or WhatsApp.':'آپ کا ڈیٹا اسی ڈیوائس کے براؤزر میں محفوظ ہے۔ باقاعدگی سے (مثلاً ہر ہفتے) بیک اپ ڈاؤن لوڈ کریں اور Google Drive یا WhatsApp پر رکھیں۔','⬇ Download Backup':'⬇ بیک اپ ڈاؤن لوڈ کریں','⬆ Restore Backup':'⬆ بیک اپ واپس لائیں','Reset All Data':'تمام ڈیٹا ختم کریں',
 'Search invoice / customer':'انوائس / کسٹمر تلاش کریں','Search product / SKU':'پروڈکٹ / کوڈ تلاش کریں','e.g. Premium Kufi / Oud Attar':'مثلاً پریمیم ٹوپی / عود عطر',
 'Add at least one product.':'کم از کم ایک پروڈکٹ شامل کریں۔','Add a supplier first?':'پہلے سپلائر شامل کریں؟','Are you absolutely sure?':'کیا آپ بالکل یقین سے کہہ رہے ہیں؟','Backup restored':'بیک اپ واپس آ گیا','Customer name':'کسٹمر کا نام','Data reset':'ڈیٹا ختم کر دیا گیا','Delete expense?':'یہ خرچ مٹا دیں؟','Delete payment?':'یہ ادائیگی مٹا دیں؟','Delete this product?':'یہ پروڈکٹ مٹا دیں؟','Enter amount':'رقم درج کریں','Enter name':'نام درج کریں','Enter product name':'پروڈکٹ کا نام درج کریں','Expense saved':'خرچ محفوظ ہو گیا','Invalid backup file':'غلط بیک اپ فائل','No phone saved — choose the contact in WhatsApp':'فون نمبر محفوظ نہیں — واٹس ایپ میں کانٹیکٹ چنیں','Payment recorded':'ادائیگی درج ہو گئی','Phone (optional)':'فون (اختیاری)','Please add a phone number for this customer first.':'پہلے اس کسٹمر کا فون نمبر شامل کریں۔','Product saved':'پروڈکٹ محفوظ ہو گیا','Purchase deleted':'خریداری مٹا دی گئی','Purchase saved — stock updated':'خریداری محفوظ — اسٹاک اپڈیٹ ہو گیا','Replace current data with this backup?':'موجودہ ڈیٹا کی جگہ یہ بیک اپ لگا دیں؟','Sale deleted':'سیل مٹا دی گئی','Sale saved':'سیل محفوظ ہو گئی','Saved':'محفوظ ہو گیا','Select product and quantity':'پروڈکٹ اور تعداد منتخب کریں','Settings saved':'سیٹنگز محفوظ ہو گئیں','Stock adjusted':'اسٹاک تبدیل ہو گیا','This product has sales/purchase history and cannot be deleted. Set its stock to 0 instead.':'اس پروڈکٹ کی سیل/خریداری کا ریکارڈ موجود ہے اس لیے اسے مٹایا نہیں جا سکتا۔ اس کی بجائے اسٹاک 0 کر دیں۔','This will ERASE ALL data. Download a backup first. Continue?':'اس سے سارا ڈیٹا ختم ہو جائے گا۔ پہلے بیک اپ ڈاؤن لوڈ کر لیں۔ جاری رکھیں؟'
