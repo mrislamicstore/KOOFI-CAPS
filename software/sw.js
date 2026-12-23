@@ -1,6 +1,6 @@
 // Offline support: the app opens without internet once it has been opened online.
-const CACHE = 'mrstore-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './img/icon-192.png', './img/icon-512.png', './img/apple-touch-icon.png', './img/favicon.png'];
+const CACHE = 'mrstore-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './img/icon-192.png', './img/icon-512.png', './img/apple-touch-icon.png', './img/favicon.png', './img/logo.png', './img/logo-mark.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
