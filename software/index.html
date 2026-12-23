@@ -9,20 +9,20 @@
 :root{
   --bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1e;--line:#2a2a2e;
   --gold:#c9a74a;--gold2:#e6c873;--text:#ece9e1;--muted:#9a968c;
-  --green:#5fbf7f;--red:#e06c6c;--blue:#6ea8e0;--side:#09090a;--input:#0f0f11;
+  --green:#5fbf7f;--red:#e06c6c;--blue:#6ea8e0;--side:#09090a;--input:#0f0f11;--sidetext:var(--text);--sideacc:var(--gold2);--sidemuted:var(--muted);--sidehover:var(--panel2);--onacc:#111;--accsoft:rgba(201,167,74,.22);
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
 a{color:var(--gold2)}
 .app{display:flex;min-height:100vh}
-aside{width:230px;background:var(--side);border-inline-end:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+aside{width:230px;background:var(--side);border-inline-end:1px solid var(--line);color:var(--sidetext);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
 .brand{padding:6px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.brand b{display:block;color:var(--gold);font-size:17px;letter-spacing:1.5px}
-.brand small{color:var(--muted);font-size:11px;letter-spacing:2px}
-nav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;color:var(--text);text-decoration:none;margin-bottom:2px}
-nav a span.ur{color:var(--muted);font-size:12px}
-nav a:hover{background:var(--panel2)}
-nav a.active{background:linear-gradient(90deg,rgba(201,167,74,.22),rgba(201,167,74,.05));color:var(--gold2);border-inline-start:3px solid var(--gold)}
+.brand b{display:block;color:var(--sideacc);font-size:17px;letter-spacing:1.5px}
+.brand small{color:var(--sidemuted);font-size:11px;letter-spacing:2px}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;color:var(--sidetext);text-decoration:none;margin-bottom:2px}
+nav a span.ur{color:var(--sidemuted);font-size:12px}
+nav a:hover{background:var(--sidehover)}
+nav a.active{background:linear-gradient(90deg,var(--accsoft),transparent);color:var(--sideacc);border-inline-start:3px solid var(--sideacc)}
 main{flex:1;padding:24px 28px;min-width:0}
 h1{font-size:22px;margin:0 0 4px;color:var(--gold2);font-weight:600}
 .sub{color:var(--muted);margin-bottom:20px}
@@ -32,7 +32,7 @@ h1{font-size:22px;margin:0 0 4px;color:var(--gold2);font-weight:600}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
 .card .v{font-size:22px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
-.card.gold{border-color:rgba(201,167,74,.5)}
+.card.gold{border-color:var(--gold)}
 .card.gold .v{color:var(--gold2)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
 .panel h3{margin:0 0 12px;font-size:15px;color:var(--gold)}
@@ -44,7 +44,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .tbl{overflow:auto}
 button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit}
 button:hover{border-color:var(--gold)}
-button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:none;font-weight:600}
+button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--onacc);border:none;font-weight:600}
 button.danger{color:var(--red)}
 button.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff;font-weight:600}
 button.wa:hover{background:#25a85c;border-color:#25a85c}
@@ -64,7 +64,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .thumb{width:38px;height:38px;border-radius:6px;object-fit:cover;border:1px solid var(--line);background:#222}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
 .modal-bg.open{display:flex}
-.modal{background:var(--panel);border:1px solid rgba(201,167,74,.4);border-radius:14px;width:100%;max-width:820px;padding:20px}
+.modal{background:var(--panel);border:1px solid var(--gold);border-radius:14px;width:100%;max-width:820px;padding:20px}
 .modal h2{margin:0 0 14px;color:var(--gold2);font-size:18px}
 .modal .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 .lines td{padding:5px}
@@ -73,7 +73,7 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .totals div{display:flex;justify-content:space-between;padding:4px 0}
 .totals .grand{border-top:1px solid var(--gold);margin-top:6px;padding-top:8px;font-size:17px;color:var(--gold2);font-weight:600}
 .search{max-width:260px}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#111;padding:10px 16px;border-radius:8px;font-weight:600;display:none;z-index:99}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--gold);color:var(--onacc);padding:10px 16px;border-radius:8px;font-weight:600;display:none;z-index:99}
 .bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .menu-btn{display:none}
@@ -83,9 +83,10 @@ label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .theme .sw{height:70px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;border:1px solid rgba(128,128,128,.3)}
 .theme .sw i{width:26px;height:26px;border-radius:50%;display:block;border:1px solid rgba(128,128,128,.4)}
 .theme .sw b{font-size:18px}
-.langbtn{margin-top:10px;width:100%;border-color:rgba(201,167,74,.5);color:var(--gold2)}
+.langbtn{margin-top:10px;width:100%;background:transparent;border-color:var(--sideacc);color:var(--sideacc)}
 html[lang=ur] body{font-family:"Noto Naskh Arabic","Jameel Noori Nastaleeq","Segoe UI",Tahoma,sans-serif;font-size:15px}
 html[lang=ur] .hur{display:none}
+html[dir=rtl] nav a.active{background:linear-gradient(270deg,var(--accsoft),transparent)}
 html[lang=ur] th,html[lang=ur] .card .k{text-transform:none;letter-spacing:0;font-size:13px}
 html[lang=ur] .brand b,html[lang=ur] .brand small{letter-spacing:0}
 input[type=number],input[type=date],input[type=month]{direction:ltr}
@@ -205,14 +206,15 @@ const productOpts=(sel)=>`<option value="">— select product —</option>`+S.pr
 
 /* ============ THEMES ============ */
 const THEMES={
+  blue:{name:'White & Blue',ur:'سفید اور نیلا',v:{bg:'#f4f7fc',panel:'#ffffff',panel2:'#eef3fb',line:'#dbe3f0',side:'#0f2f6b',input:'#ffffff',text:'#1a2233',muted:'#66728a',gold:'#1f5fd1',gold2:'#174aa6',green:'#1e8e4f',red:'#c62f2f',sidetext:'#e8eefb',sideacc:'#ffffff',sidemuted:'#9fb3db',sidehover:'rgba(255,255,255,.08)',onacc:'#ffffff',accsoft:'rgba(255,255,255,.18)'}},
   gold:{name:'Black & Gold',ur:'کالا اور سنہری',v:{}},
   emerald:{name:'Emerald & Gold',ur:'زمردی سبز اور سنہری',v:{bg:'#061410',panel:'#0c1f18',panel2:'#12291f',line:'#1f3d30',side:'#04100b',input:'#081a13',muted:'#93a89c'}},
   navy:{name:'Royal Navy & Gold',ur:'نیلا اور سنہری',v:{bg:'#0a0f1c',panel:'#111a2e',panel2:'#17223a',line:'#26324d',side:'#070b15',input:'#0c1425',muted:'#94a0b8'}},
   maroon:{name:'Maroon & Gold',ur:'میرون اور سنہری',v:{bg:'#160a0c',panel:'#221013',panel2:'#2c161a',line:'#45252b',side:'#0f0608',input:'#1a0c0f',muted:'#b09a9c'}},
   ivory:{name:'Ivory & Gold (Light)',ur:'سفید اور سنہری (روشن)',v:{bg:'#f6f2e8',panel:'#ffffff',panel2:'#f3eddf',line:'#e4dbc6',side:'#fbf8f1',input:'#ffffff',text:'#1f1c16',muted:'#7a7262',gold:'#b08d35',gold2:'#8c6c1c',green:'#2e8b57',red:'#c0392b'}},
 };
-function applyTheme(){const t=THEMES[S.settings.theme]||THEMES.gold,r=document.documentElement.style;
-  ['bg','panel','panel2','line','side','input','text','muted','gold','gold2','green','red'].forEach(k=>r.removeProperty('--'+k));
+function applyTheme(){const t=THEMES[S.settings.theme]||THEMES.blue,r=document.documentElement.style;
+  ['bg','panel','panel2','line','side','input','text','muted','gold','gold2','green','red','sidetext','sideacc','sidemuted','sidehover','onacc','accsoft'].forEach(k=>r.removeProperty('--'+k));
   Object.entries(t.v).forEach(([k,v])=>r.setProperty('--'+k,v));}
 function setTheme(k){S.settings.theme=k;save();applyTheme();route();toast('Theme changed')}
 applyTheme();
@@ -647,7 +649,7 @@ VIEWS.settings=()=>{
    <div class="grid4">${Object.keys(st.opening).map(m=>`<div class="field"><label>${m}</label><input type="number" data-open="${m}" value="${st.opening[m]}"></div>`).join('')}</div>
    <button class="primary" onclick="saveSettings()">Save Settings</button></div>
   <div class="panel"><h3>Colour Theme</h3><div class="themes">${Object.entries(THEMES).map(([k,t])=>{const v={...{bg:'#0b0b0c',panel:'#141416',gold:'#c9a74a',text:'#ece9e1'},...t.v};
-   return `<div class="theme ${(S.settings.theme||'gold')===k?'sel':''}" onclick="setTheme('${k}')"><div class="sw" style="background:${v.bg}"><i style="background:${v.panel}"></i><i style="background:${v.gold}"></i><b style="color:${v.text}">Aa</b></div><div>${LANG==='ur'?t.ur:t.name}</div></div>`}).join('')}</div></div>
+   return `<div class="theme ${(S.settings.theme||'blue')===k?'sel':''}" onclick="setTheme('${k}')"><div class="sw" style="background:${v.bg}"><i style="background:${v.side||v.panel}"></i><i style="background:${v.gold}"></i><b style="color:${v.text}">Aa</b></div><div>${LANG==='ur'?t.ur:t.name}</div></div>`}).join('')}</div></div>
   <div class="panel"><h3>Backup & Restore</h3>
    <p class="muted">Your data is saved in this browser on this device. Download a backup regularly (e.g. weekly) and keep it in Google Drive or WhatsApp.</p>
    <div class="row"><button class="primary" onclick="download('mr-store-backup-'+today()+'.json',JSON.stringify(S),'application/json')">⬇ Download Backup</button>
